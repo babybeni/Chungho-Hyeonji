@@ -687,7 +687,8 @@
           ></textarea>
           <button
             type="submit"
-            class="w-full py-2.5 rounded-xl bg-taupe/20 border border-taupe/40 text-charcoal text-[13px] font-serifKr hover:bg-taupe/30 transition"
+            id="gb-submit-btn"
+            class="w-full py-2.5 rounded-xl bg-taupe/20 border border-taupe/40 text-charcoal text-[13px] font-serifKr hover:bg-taupe/30 transition disabled:opacity-50"
           >
             축하 메시지 남기기
           </button>
@@ -936,7 +937,7 @@
         </div>
 
         <div class="space-y-2 pt-1">
-          <button type="submit" class="w-full py-3 rounded-xl bg-charcoal text-ivory font-serifKr tracking-wider hover:bg-charcoal/90 transition">
+          <button type="submit" id="rsvp-submit-btn" class="w-full py-3 rounded-xl bg-charcoal text-ivory font-serifKr tracking-wider hover:bg-charcoal/90 transition disabled:opacity-50">
             전달하기
           </button>
           <button type="button" onclick="closeModal('rsvp-modal')" class="w-full py-2.5 rounded-xl text-[12px] text-taupe hover:text-charcoal transition">
@@ -954,6 +955,43 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
+    // =========================================================================
+    // [구글 시트 연동 설정 - 참석 여부(RSVP)]
+    // 전달해 주신 Google Apps Script 웹 앱 URL이 연결되어 있습니다.
+    // =========================================================================
+    const GOOGLE_SCRIPT_RSVP_URL = 'https://script.google.com/macros/s/AKfycby3H71sBFgVMwONOv6uKa-czhiEy1CbToP18q5LaXQt7u_vWV_w5myMbMc6qcD17YF1/exec';
+
+    // (선택) 방명록 이메일 알림이 필요할 경우 Formspree URL을 입력해 주세요.
+    const FORMSPREE_GUESTBOOK_URL = '';
+
+    // Helper: Send JSON payload to Google Apps Script (CORS-safe)
+    async function sendToGoogleSheet(endpointUrl, payload) {
+      await fetch(endpointUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify(payload),
+      });
+    }
+
+    // Helper: Send JSON payload to Formspree
+    async function sendToFormspree(endpointUrl, payload) {
+      const response = await fetch(endpointUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) {
+        throw new Error('Formspree submission failed');
+      }
+      return response.json();
+    }
+
     // 1. Scroll Progress Bar & IntersectionObserver Reveal
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
@@ -1746,7 +1784,7 @@
       showToast(`${loadedCount}개의 로컬 파일이 미리보기에 반영되었습니다`);
     });
 
-    // 9. Accordion, Modals, Copy, Guestbook, RSVP & Toast
+    // 9. Accordion, Modals, Copy, Guestbook, RSVP (Google Sheets) & Toast
     function toggleAccordion(btn) {
       btn.closest('.accordion-item').classList.toggle('open');
     }
@@ -1771,7 +1809,7 @@
       toast.textContent = message;
       toast.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
     function copyText(text, successMessage) {
@@ -1794,21 +1832,33 @@
       copyText(window.location.href, '청첩장 링크가 복사되었습니다');
     }
 
-    // Guestbook (Saved in localStorage for preview persistence)
-    const GB_KEY = 'wedding_gb_chungho_hyeonji';
-    const defaultMessages = [
-      { name: '김민수', message: '충호야 현지야 결혼 진심으로 축하해! 행복한 가정 이루길 바라 :)', date: '2026.12.13' },
-    ];
+    // Guestbook (Optional Formspree Delivery + Local Display)
+    const GB_KEY = 'wedding_gb_chungho_hyeonji_v2';
 
-    function loadGuestbook() {
-      let list = defaultMessages;
+    function getSavedGuestbook() {
       try {
         const saved = localStorage.getItem(GB_KEY);
-        if (saved) list = JSON.parse(saved);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
       } catch (e) {}
+      return [];
+    }
 
+    function renderGuestbook() {
+      const list = getSavedGuestbook();
       const container = document.getElementById('guestbook-list');
       container.innerHTML = '';
+
+      if (list.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'py-7 px-4 rounded-2xl bg-linen/40 border border-hairline/60 text-center text-[12px] text-taupe';
+        empty.textContent = '따뜻한 첫 번째 축하 메시지를 남겨주세요.';
+        container.appendChild(empty);
+        return;
+      }
+
       list.forEach((item) => {
         const card = document.createElement('div');
         card.className = 'p-4 rounded-2xl bg-linen/50 border border-hairline/70 text-left';
@@ -1826,44 +1876,95 @@
       });
     }
 
-    document.getElementById('guestbook-form').addEventListener('submit', (e) => {
+    document.getElementById('guestbook-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const nameInput = document.getElementById('gb-name');
       const msgInput = document.getElementById('gb-message');
+      const submitBtn = document.getElementById('gb-submit-btn');
+
       const name = nameInput.value.trim();
       const message = msgInput.value.trim();
       if (!name || !message) return;
 
       const now = new Date();
       const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+      const timeStr = now.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
 
-      let list = defaultMessages;
+      const endpoint = FORMSPREE_GUESTBOOK_URL.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '전달 중...';
+
       try {
-        const saved = localStorage.getItem(GB_KEY);
-        if (saved) list = JSON.parse(saved);
-      } catch (err) {}
+        if (endpoint) {
+          await sendToFormspree(endpoint, {
+            _subject: `[청첩장 축하메시지] ${name}님이 메시지를 남겼습니다`,
+            구분: '축하 메시지 (방명록)',
+            작성자: name,
+            메시지: message,
+            작성시간: timeStr,
+          });
+        }
 
-      list = [{ name, message, date: dateStr }, ...list];
-      try {
-        localStorage.setItem(GB_KEY, JSON.stringify(list));
-      } catch (err) {}
+        const list = [{ name, message, date: dateStr }, ...getSavedGuestbook()];
+        try {
+          localStorage.setItem(GB_KEY, JSON.stringify(list));
+        } catch (err) {}
 
-      nameInput.value = '';
-      msgInput.value = '';
-      loadGuestbook();
-      showToast('소중한 축하 메시지가 등록되었습니다');
+        nameInput.value = '';
+        msgInput.value = '';
+        renderGuestbook();
+        showToast('소중한 축하 메시지가 전달되었습니다');
+      } catch (err) {
+        showToast('전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '축하 메시지 남기기';
+      }
     });
 
-    loadGuestbook();
+    renderGuestbook();
 
-    // RSVP Form
-    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+    // RSVP Form (Google Sheets Apps Script Delivery)
+    document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('rsvp-name').value.trim();
+      const nameInput = document.getElementById('rsvp-name');
+      const countInput = document.getElementById('rsvp-count');
+      const mealInput = document.getElementById('rsvp-meal');
+      const submitBtn = document.getElementById('rsvp-submit-btn');
+      const sideChecked = document.querySelector('input[name="rsvp-side"]:checked');
+
+      const side = sideChecked ? sideChecked.value : '신랑측';
+      const name = nameInput.value.trim();
+      const count = countInput.value;
+      const meal = mealInput.value;
+
       if (!name) return;
-      closeModal('rsvp-modal');
-      e.target.reset();
-      showToast(`${name}님의 참석 의사가 전달되었습니다`);
+
+      const endpoint = GOOGLE_SCRIPT_RSVP_URL.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '전달 중...';
+
+      try {
+        if (endpoint) {
+          await sendToGoogleSheet(endpoint, {
+            side,
+            name,
+            count,
+            meal,
+          });
+        }
+
+        closeModal('rsvp-modal');
+        e.target.reset();
+        showToast(`${name}님의 참석 의사가 전달되었습니다`);
+      } catch (err) {
+        showToast('전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '전달하기';
+      }
     });
 
     // 10. Auto-Open RSVP Popup First on Link Load
