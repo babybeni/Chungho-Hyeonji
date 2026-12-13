@@ -7,7 +7,7 @@
 
   <!-- Open Graph Metadata for Link Sharing -->
   <meta property="og:title" content="한충호 ♥ 안현지 결혼식에 초대합니다" />
-  <meta property="og:description" content="2027년 1월 30일 토요일 오후 12시 40분 · KDW웨딩홀" />
+  <meta property="og:description" content="2027년 1월 30일 토요일 오후 12시 40분 · KDW웨딩" />
   <meta property="og:image" content="./메인사진 01.jpg" />
 
   <!-- Google Fonts: Cormorant Garamond, Noto Serif KR, Noto Sans KR -->
@@ -223,7 +223,7 @@
           2027년 1월 30일 토요일 오후 12시 40분
         </p>
         <p class="font-serifKr text-[15px] font-normal tracking-[0.06em] text-charcoal">
-          KDW웨딩홀
+          KDW웨딩
         </p>
       </div>
     </section>
@@ -385,12 +385,12 @@
         onclick="openMapModal()"
         role="button"
         tabindex="0"
-        aria-label="KDW웨딩홀 약도 크게 보기"
+        aria-label="KDW웨딩 약도 크게 보기"
         class="mt-7 bg-white rounded-2xl border border-hairline p-3 shadow-sm cursor-pointer group relative overflow-hidden"
       >
         <img
           id="venue-map-img"
-          alt="KDW웨딩홀 약도"
+          alt="KDW웨딩 약도"
           decoding="async"
           class="w-full h-auto rounded-xl object-contain block"
         />
@@ -489,7 +489,7 @@
         </div>
         <div>
           <h3 class="font-serifKr text-charcoal font-medium mb-1">자가용 안내</h3>
-          <p class="text-taupe">내비게이션에 'KDW웨딩홀'을 검색해 주세요. (올림픽대교, 천호대교, 상일 IC, 서하남 IC 방면)</p>
+          <p class="text-taupe">내비게이션에 'KDW웨딩'을 검색해 주세요. (올림픽대교, 천호대교, 상일 IC, 서하남 IC 방면)</p>
         </div>
       </div>
     </section>
@@ -769,7 +769,7 @@
   <div id="map-modal" class="modal-overlay fixed inset-0 z-50 bg-charcoal/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="backdropClose(event, 'map-modal')">
     <div class="modal-panel w-full max-w-[420px] bg-white rounded-2xl p-4 shadow-2xl">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="font-serifKr text-[15px] text-charcoal">KDW웨딩홀 약도</h3>
+        <h3 class="font-serifKr text-[15px] text-charcoal">KDW웨딩 약도</h3>
         <button type="button" onclick="closeModal('map-modal')" class="text-taupe hover:text-charcoal p-1" aria-label="닫기">✕</button>
       </div>
       <div id="map-modal-content" class="w-full overflow-hidden rounded-xl border border-hairline bg-white"></div>
@@ -1237,7 +1237,7 @@
       if (isMapImgLoaded) {
         const img = document.createElement('img');
         img.src = venueMapImg.src;
-        img.alt = 'KDW웨딩홀 약도 확대';
+        img.alt = 'KDW웨딩 약도 확대';
         img.className = 'w-full h-auto object-contain';
         container.appendChild(img);
       } else {
@@ -1249,7 +1249,7 @@
     }
 
     function openTmap() {
-      const name = encodeURIComponent('KDW웨딩홀');
+      const name = encodeURIComponent('KDW웨딩');
       window.location.href = `tmap://search?name=${name}`;
       setTimeout(() => {
         showToast('티맵 앱이 설치되어 있지 않다면 네이버 지도/카카오맵을 이용해 주세요');
