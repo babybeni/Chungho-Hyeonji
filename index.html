@@ -244,11 +244,11 @@
       </div>
 
       <!-- Ceremony Date & Venue Summary -->
-      <div class="mt-8 space-y-1.5">
-        <p class="font-editorial text-[15px] tracking-[0.18em] text-charcoal">
-          2027. 01. 30. SAT PM 12:40
+      <div class="mt-8 space-y-2">
+        <p class="font-serifKr text-[14.5px] font-light tracking-[0.04em] text-taupe">
+          2027년 1월 30일 토요일 오후 12시 40분
         </p>
-        <p class="font-serifKr text-[13px] text-taupe tracking-[0.08em]">
+        <p class="font-serifKr text-[15px] font-normal tracking-[0.06em] text-charcoal">
           KDW웨딩홀
         </p>
       </div>
@@ -452,7 +452,6 @@
           id="venue-map-img"
           src="./약도.png"
           alt="KDW웨딩홀 약도"
-          loading="lazy"
           decoding="async"
           class="w-full h-auto rounded-xl object-contain block"
         />
@@ -716,7 +715,6 @@
           id="ending-photo"
           src="./엔딩사진.jpg"
           alt="한충호 ♥ 안현지 엔딩 사진"
-          loading="lazy"
           decoding="async"
           class="w-full h-full object-cover object-center"
         />
@@ -900,13 +898,20 @@
     </div>
   </div>
 
-  <!-- RSVP Modal -->
-  <div id="rsvp-modal" class="modal-overlay fixed inset-0 z-50 bg-charcoal/45 backdrop-blur-[2px] flex items-center justify-center p-5" onclick="backdropClose(event, 'rsvp-modal')">
+  <!-- RSVP Modal (Opens Automatically on Page Load) -->
+  <div id="rsvp-modal" class="modal-overlay fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-[2px] flex items-center justify-center p-5" onclick="backdropClose(event, 'rsvp-modal')">
     <div class="modal-panel w-full max-w-[370px] bg-ivory rounded-2xl border border-hairline p-6 shadow-xl">
-      <div class="flex items-center justify-between mb-5">
-        <h3 class="font-serifKr text-[16px] text-charcoal">참석 여부 전달하기</h3>
-        <button type="button" onclick="closeModal('rsvp-modal')" class="text-taupe hover:text-charcoal p-1" aria-label="닫기">✕</button>
+      <div class="flex items-start justify-between mb-3">
+        <div>
+          <p class="font-editorial text-[11px] tracking-[0.22em] text-taupe uppercase">R.S.V.P</p>
+          <h3 class="font-serifKr text-[17px] text-charcoal mt-0.5">참석 여부 전달하기</h3>
+        </div>
+        <button type="button" onclick="closeModal('rsvp-modal')" class="text-taupe hover:text-charcoal p-1 -mr-1" aria-label="닫기">✕</button>
       </div>
+
+      <p class="text-[12px] text-taupe leading-relaxed mb-5">
+        한충호 <span class="upright-heart">♥</span> 안현지 결혼식에 귀한 발걸음해 주시는 분들을 정성껏 모실 수 있도록 참석 여부를 미리 알려주시면 감사하겠습니다.
+      </p>
 
       <form id="rsvp-form" class="space-y-4 text-[13px]">
         <div>
@@ -948,9 +953,14 @@
           </div>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-charcoal text-ivory font-serifKr tracking-wider hover:bg-charcoal/90 transition mt-2">
-          전달하기
-        </button>
+        <div class="space-y-2 pt-1">
+          <button type="submit" class="w-full py-3 rounded-xl bg-charcoal text-ivory font-serifKr tracking-wider hover:bg-charcoal/90 transition">
+            전달하기
+          </button>
+          <button type="button" onclick="closeModal('rsvp-modal')" class="w-full py-2.5 rounded-xl text-[12px] text-taupe hover:text-charcoal transition">
+            청첩장 먼저 보기
+          </button>
+        </div>
       </form>
     </div>
   </div>
@@ -1117,7 +1127,58 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 5. Main, Ending & Map Photo Fallback Detection + Smart Local Preview Bar
+    // 5. Smart Image Loader (Handles NFC/NFD Korean Filenames, Case/Extension Variants & Pre-Script Error States)
+    function expandKoreanCandidates(baseNames, exts) {
+      const list = [];
+      const seen = new Set();
+      baseNames.forEach((base) => {
+        const forms = [base.normalize('NFC'), base.normalize('NFD')];
+        exts.forEach((ext) => {
+          forms.forEach((form) => {
+            const path = `./${form}${ext}`;
+            if (!seen.has(path)) {
+              seen.add(path);
+              list.push(path);
+            }
+          });
+        });
+      });
+      return list;
+    }
+
+    function bindSmartImage(imgEl, candidates, onLoaded, onAllFailed) {
+      let idx = 0;
+
+      const handleSuccess = () => {
+        if (onLoaded) onLoaded();
+      };
+
+      const handleError = () => {
+        if (imgEl.src.startsWith('blob:')) {
+          if (onAllFailed) onAllFailed();
+          return;
+        }
+        if (idx + 1 < candidates.length) {
+          idx += 1;
+          imgEl.src = candidates[idx];
+          return;
+        }
+        if (onAllFailed) onAllFailed();
+      };
+
+      imgEl.addEventListener('load', handleSuccess);
+      imgEl.addEventListener('error', handleError);
+
+      // Catch images that already finished or failed before JS attached listeners
+      if (imgEl.complete) {
+        if (imgEl.naturalWidth > 0) {
+          handleSuccess();
+        } else {
+          handleError();
+        }
+      }
+    }
+
     const mainPhoto = document.getElementById('main-photo');
     const mainPhotoFallback = document.getElementById('main-photo-fallback');
     const endingPhoto = document.getElementById('ending-photo');
@@ -1129,37 +1190,61 @@
 
     let isMapImgLoaded = false;
 
-    mainPhoto.addEventListener('error', () => {
-      mainPhoto.classList.add('hidden');
-      mainPhotoFallback.classList.remove('hidden');
-      localPreviewBar.classList.remove('hidden');
-    });
-    mainPhoto.addEventListener('load', () => {
-      mainPhoto.classList.remove('hidden');
-      mainPhotoFallback.classList.add('hidden');
-    });
+    const mainCandidates = expandKoreanCandidates(
+      ['메인사진 01', '메인사진01', '메인사진', '메인', 'main'],
+      ['.jpg', '.JPG', '.jpeg', '.JPEG', '.png', '.PNG', '.webp', '.WEBP']
+    );
+    bindSmartImage(
+      mainPhoto,
+      mainCandidates,
+      () => {
+        mainPhoto.classList.remove('hidden');
+        mainPhotoFallback.classList.add('hidden');
+      },
+      () => {
+        mainPhoto.classList.add('hidden');
+        mainPhotoFallback.classList.remove('hidden');
+        localPreviewBar.classList.remove('hidden');
+      }
+    );
 
-    endingPhoto.addEventListener('error', () => {
-      endingPhoto.classList.add('hidden');
-      endingOverlay.classList.add('hidden');
-      endingPhotoFallback.classList.remove('hidden');
-    });
-    endingPhoto.addEventListener('load', () => {
-      endingPhoto.classList.remove('hidden');
-      endingOverlay.classList.remove('hidden');
-      endingPhotoFallback.classList.add('hidden');
-    });
+    const endingCandidates = expandKoreanCandidates(
+      ['엔딩사진', '엔딩 사진', '엔딩사진 01', '엔딩사진01', '엔딩사진 1', '엔딩사진1', '엔딩', 'ending'],
+      ['.jpg', '.JPG', '.jpeg', '.JPEG', '.png', '.PNG', '.webp', '.WEBP']
+    );
+    bindSmartImage(
+      endingPhoto,
+      endingCandidates,
+      () => {
+        endingPhoto.classList.remove('hidden');
+        endingOverlay.classList.remove('hidden');
+        endingPhotoFallback.classList.add('hidden');
+      },
+      () => {
+        endingPhoto.classList.add('hidden');
+        endingOverlay.classList.add('hidden');
+        endingPhotoFallback.classList.remove('hidden');
+      }
+    );
 
-    venueMapImg.addEventListener('error', () => {
-      isMapImgLoaded = false;
-      venueMapImg.classList.add('hidden');
-      venueMapFallback.classList.remove('hidden');
-    });
-    venueMapImg.addEventListener('load', () => {
-      isMapImgLoaded = true;
-      venueMapImg.classList.remove('hidden');
-      venueMapFallback.classList.add('hidden');
-    });
+    const mapCandidates = expandKoreanCandidates(
+      ['약도', '오시는길', 'map'],
+      ['.png', '.PNG', '.jpg', '.JPG', '.jpeg', '.JPEG', '.webp', '.WEBP']
+    );
+    bindSmartImage(
+      venueMapImg,
+      mapCandidates,
+      () => {
+        isMapImgLoaded = true;
+        venueMapImg.classList.remove('hidden');
+        venueMapFallback.classList.add('hidden');
+      },
+      () => {
+        isMapImgLoaded = false;
+        venueMapImg.classList.add('hidden');
+        venueMapFallback.classList.remove('hidden');
+      }
+    );
 
     function openMapModal() {
       const container = document.getElementById('map-modal-content');
@@ -1186,7 +1271,7 @@
       }, 1200);
     }
 
-    // 6. Photo Gallery (4 Photos per Slide 2x2 Swipe Grid: 1.jpg ~ 34.jpg)
+    // 6. Photo Gallery (4 Photos per Slide 2x2 Swipe Grid: 1 ~ 34 with Multi-Extension Fallback & Progressive Loading)
     const PHOTOS_PER_SLIDE = 4;
     const galleryActiveWrap = document.getElementById('gallery-active-wrap');
     const gallerySlider = document.getElementById('gallery-slider');
@@ -1199,17 +1284,36 @@
     let currentLightboxIndex = 0;
     let lastNavStep = 1;
     let repackTimer = null;
+    let batchTimers = [];
+
+    function buildCandidateSources(num) {
+      const base = String(num);
+      const exts = ['.jpg', '.JPG', '.jpeg', '.JPEG', '.png', '.PNG', '.webp', '.WEBP'];
+      const list = exts.map((ext) => `./${base}${ext}`);
+      if (num < 10) {
+        const padded = '0' + base;
+        ['.jpg', '.JPG', '.jpeg', '.png'].forEach((ext) => list.push(`./${padded}${ext}`));
+      }
+      return list;
+    }
 
     function getActiveGalleryPhotos() {
       return galleryPhotos.filter((p) => !p.failed);
     }
 
     function initDefaultGallery() {
-      galleryPhotos = Array.from({ length: 34 }, (_, i) => ({
-        num: i + 1,
-        src: `./${i + 1}.jpg`,
-        failed: false,
-      }));
+      galleryPhotos = Array.from({ length: 34 }, (_, i) => {
+        const num = i + 1;
+        const candidates = buildCandidateSources(num);
+        return {
+          num,
+          src: candidates[0],
+          candidates,
+          candidateIdx: 0,
+          failed: false,
+          loadStarted: false,
+        };
+      });
       renderGallery();
     }
 
@@ -1276,6 +1380,7 @@
         currentPageIndex = Math.max(0, totalPages - 1);
       }
       buildPaginationUI();
+      ensurePageLoaded(currentPageIndex);
     }
 
     function handlePhotoFailure(photoNum) {
@@ -1291,24 +1396,57 @@
       }, 60);
     }
 
-    function createGalleryTile(photo, idx) {
+    function startTileImageLoad(tile, img, photo) {
+      if (photo.loadStarted || photo.failed) return;
+      photo.loadStarted = true;
+
+      const revealImage = () => {
+        tile.classList.remove('animate-pulse');
+        img.classList.remove('opacity-0');
+      };
+
+      img.onload = revealImage;
+      img.onerror = () => {
+        if (photo.candidates && photo.candidateIdx + 1 < photo.candidates.length) {
+          photo.candidateIdx += 1;
+          photo.src = photo.candidates[photo.candidateIdx];
+          img.src = photo.src;
+        } else {
+          handlePhotoFailure(photo.num);
+        }
+      };
+
+      img.decoding = 'async';
+      img.src = photo.src;
+
+      if (img.complete && img.naturalWidth > 0) {
+        revealImage();
+      }
+    }
+
+    function ensurePageLoaded(pageIdx) {
+      const pages = gallerySlider.children;
+      if (!pages[pageIdx]) return;
+      const tiles = pages[pageIdx].querySelectorAll('.gallery-tile');
+      tiles.forEach((tile) => {
+        const num = parseInt(tile.dataset.tileNum, 10);
+        const photo = galleryPhotos.find((p) => p.num === num);
+        const img = tile.querySelector('img');
+        if (photo && img) {
+          startTileImageLoad(tile, img, photo);
+        }
+      });
+    }
+
+    function createGalleryTile(photo) {
       const tile = document.createElement('button');
       tile.type = 'button';
       tile.dataset.tileNum = photo.num;
       tile.className = 'gallery-tile relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-linen border border-hairline/70 shadow-sm focus:outline-none active:scale-[0.98] transition-transform animate-pulse';
 
       const img = document.createElement('img');
-      img.src = photo.src;
       img.alt = `웨딩 사진 ${photo.num}`;
-      img.loading = idx < PHOTOS_PER_SLIDE ? 'eager' : 'lazy';
-      img.decoding = 'async';
       img.className = 'w-full h-full object-cover object-center opacity-0 transition-opacity duration-500';
-
-      img.onload = () => {
-        tile.classList.remove('animate-pulse');
-        img.classList.remove('opacity-0');
-      };
-      img.onerror = () => handlePhotoFailure(photo.num);
 
       tile.onclick = () => openLightboxByNum(photo.num);
       tile.appendChild(img);
@@ -1316,6 +1454,9 @@
     }
 
     function renderGallery() {
+      batchTimers.forEach((id) => clearTimeout(id));
+      batchTimers = [];
+
       gallerySlider.innerHTML = '';
       galleryDots.innerHTML = '';
       currentPageIndex = 0;
@@ -1334,8 +1475,8 @@
         grid.className = 'grid grid-cols-2 gap-2.5';
 
         const chunk = activePhotos.slice(i, i + PHOTOS_PER_SLIDE);
-        chunk.forEach((photo, offset) => {
-          grid.appendChild(createGalleryTile(photo, i + offset));
+        chunk.forEach((photo) => {
+          grid.appendChild(createGalleryTile(photo));
         });
 
         page.appendChild(grid);
@@ -1344,6 +1485,14 @@
 
       gallerySlider.scrollTo({ left: 0, behavior: 'auto' });
       buildPaginationUI();
+
+      // Load Page 1 immediately, then progressively load remaining pages without horizontal lazy-load drops
+      const totalPages = gallerySlider.children.length;
+      ensurePageLoaded(0);
+      for (let p = 1; p < totalPages; p++) {
+        const timerId = setTimeout(() => ensurePageLoaded(p), 220 * p);
+        batchTimers.push(timerId);
+      }
     }
 
     function goToPageIndex(targetIdx, behavior = 'smooth') {
@@ -1354,6 +1503,8 @@
       gallerySlider.scrollTo({ left: targetPage.offsetLeft, behavior });
       currentPageIndex = safeIdx;
       buildPaginationUI();
+      ensurePageLoaded(safeIdx);
+      if (safeIdx + 1 < pages.length) ensurePageLoaded(safeIdx + 1);
     }
 
     function slideGallery(step) {
@@ -1374,6 +1525,8 @@
         if (clampedIdx !== currentPageIndex) {
           currentPageIndex = clampedIdx;
           buildPaginationUI();
+          ensurePageLoaded(clampedIdx);
+          if (clampedIdx + 1 < pages.length) ensurePageLoaded(clampedIdx + 1);
         }
       }, 70);
     }, { passive: true });
@@ -1385,9 +1538,15 @@
 
     lightboxImg.addEventListener('error', () => {
       const activePhotos = getActiveGalleryPhotos();
-      const failedPhoto = activePhotos[currentLightboxIndex];
-      if (failedPhoto) {
-        handlePhotoFailure(failedPhoto.num);
+      const currentPhoto = activePhotos[currentLightboxIndex];
+      if (currentPhoto && currentPhoto.candidates && currentPhoto.candidateIdx + 1 < currentPhoto.candidates.length) {
+        currentPhoto.candidateIdx += 1;
+        currentPhoto.src = currentPhoto.candidates[currentPhoto.candidateIdx];
+        lightboxImg.src = currentPhoto.src;
+        return;
+      }
+      if (currentPhoto) {
+        handlePhotoFailure(currentPhoto.num);
       }
       const remaining = getActiveGalleryPhotos();
       if (remaining.length === 0) {
@@ -1451,7 +1610,7 @@
       }
     }, { passive: true });
 
-    // 8. Local Preview File Loader (메인사진 01.jpg, 1~34.jpg, 약도.png, 엔딩사진.jpg, BGM)
+    // 8. Local Preview File Loader (NFC Normalized for Both Windows & macOS)
     document.getElementById('local-file-input').addEventListener('change', (e) => {
       const files = Array.from(e.target.files || []);
       if (files.length === 0) return;
@@ -1460,7 +1619,7 @@
       let loadedCount = 0;
 
       files.forEach((file) => {
-        const name = file.name.trim();
+        const name = file.name.normalize('NFC').trim();
         const lower = name.toLowerCase();
         const url = URL.createObjectURL(file);
 
@@ -1481,7 +1640,14 @@
         } else {
           const match = name.match(/^(\d+)\./);
           if (match) {
-            localGallery.push({ num: parseInt(match[1], 10), src: url, failed: false });
+            localGallery.push({
+              num: parseInt(match[1], 10),
+              src: url,
+              candidates: [url],
+              candidateIdx: 0,
+              failed: false,
+              loadStarted: false,
+            });
             loadedCount++;
           }
         }
@@ -1614,6 +1780,18 @@
       e.target.reset();
       showToast(`${name}님의 참석 의사가 전달되었습니다`);
     });
+
+    // 10. Auto-Open RSVP Popup First on Link Load
+    function openInitialRsvp() {
+      setTimeout(() => {
+        openModal('rsvp-modal');
+      }, 250);
+    }
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', openInitialRsvp);
+    } else {
+      openInitialRsvp();
+    }
   </script>
 </body>
 </html>
