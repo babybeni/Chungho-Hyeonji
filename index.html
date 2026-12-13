@@ -156,28 +156,6 @@
       display: inline-block;
       transform: none !important;
     }
-
-    /* Hide Scrollbar for Horizontal Slider */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Gallery Page Dot Indicator */
-    .gallery-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background-color: #DED7CD;
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .gallery-dot.is-active {
-      width: 18px;
-      background-color: #8C7B6B;
-    }
   </style>
 </head>
 <body>
@@ -187,7 +165,7 @@
   <!-- Main Mobile Invitation Container -->
   <main class="invitation-shell pb-14">
 
-    <!-- 1. Scroll Progress Bar & Floating BGM Toggle ("Sunlit String Waltz") -->
+    <!-- 1. Scroll Progress Bar & Floating BGM Toggle -->
     <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 pointer-events-none">
       <div class="w-full h-[2px] bg-hairline/50">
         <div id="scroll-progress" class="h-full bg-taupe w-0 transition-all duration-100"></div>
@@ -197,11 +175,11 @@
         <button
           id="bgm-toggle"
           type="button"
-          aria-label="Sunlit String Waltz 배경음악 재생 및 정지"
+          aria-label="Ever After 배경음악 재생 및 정지"
           class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-ivory/90 backdrop-blur-md border border-hairline shadow-sm text-charcoal hover:bg-linen transition"
         >
           <span id="bgm-icon" class="text-[10px] text-taupe">▶</span>
-          <span class="font-editorial text-[12px] tracking-[0.06em]">Sunlit String Waltz</span>
+          <span class="font-editorial text-[12px] tracking-[0.06em]">Ever After</span>
           <span id="bgm-bars" class="flex items-end gap-[2.5px] h-[13px]">
             <span class="bgm-bar bgm-bar-1 h-[4px]"></span>
             <span class="bgm-bar bgm-bar-2 h-[8px]"></span>
@@ -266,13 +244,13 @@
 
       <div class="font-serifKr text-[14px] text-charcoal/90 leading-[2.2] space-y-5 font-light">
         <p>
-          스무번째 맞이하는 새로운 계절에는<br />
-          서로 평생의 반려가 되고자 합니다.
+          서로의 계절을 함께 걸어온 두 사람이<br />
+          이제 하나의 이름으로 평생을 약속하려 합니다.
         </p>
         <p>
           추운 겨울날, 저희의 새로운 시작에<br />
           귀한 발걸음으로 축복해 주신다면<br />
-          더없는 기쁨으로 간직하겠습니다.
+          더 없는 기쁨으로 간직하겠습니다.
         </p>
       </div>
 
@@ -356,54 +334,20 @@
 
     <div class="w-12 h-[1px] bg-hairline mx-auto"></div>
 
-    <!-- 5. Wedding Gallery Section (4 Photos per Slide 2x2 Swipe Grid) -->
-    <section class="py-16 text-center reveal">
-      <div class="px-6">
+    <!-- 5. Wedding Gallery Section (3x3 Vertical Scroll Grid) -->
+    <section class="py-16 px-5 text-center reveal">
+      <div class="px-1">
         <p class="font-editorial text-[11px] tracking-[0.26em] text-taupe uppercase">Gallery</p>
         <h2 class="font-serifKr text-[18px] text-charcoal tracking-[0.14em] mt-1.5 mb-7">우리의 소중한 순간</h2>
       </div>
 
-      <!-- Gallery Active Wrapper -->
+      <!-- 3-Column Vertical Scrollable Grid -->
       <div id="gallery-active-wrap">
-        <!-- Horizontal 2x2 Page Slider -->
-        <div
-          id="gallery-slider"
-          class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth w-full"
-        ></div>
-
-        <!-- Bottom Navigation Controls (Prev Arrow, Dots + Page Counter, Next Arrow) -->
-        <div class="mt-5 px-6 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onclick="slideGallery(-1)"
-            aria-label="이전 페이지"
-            class="w-9 h-9 rounded-full bg-ivory border border-hairline flex items-center justify-center text-charcoal shadow-sm hover:bg-linen transition shrink-0"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-
-          <div class="flex flex-col items-center gap-2 min-w-0">
-            <div id="gallery-dots" class="flex items-center justify-center flex-wrap gap-1.5"></div>
-            <span id="gallery-counter" class="font-editorial text-[12px] tracking-[0.18em] text-taupe">1 / 1</span>
-          </div>
-
-          <button
-            type="button"
-            onclick="slideGallery(1)"
-            aria-label="다음 페이지"
-            class="w-9 h-9 rounded-full bg-ivory border border-hairline flex items-center justify-center text-charcoal shadow-sm hover:bg-linen transition shrink-0"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
+        <div id="gallery-grid" class="grid grid-cols-3 gap-1.5"></div>
       </div>
 
       <!-- Empty State (Only shown if no gallery images could be loaded yet) -->
-      <div id="gallery-empty" class="hidden mx-6 photo-fallback rounded-2xl py-12 px-5">
+      <div id="gallery-empty" class="hidden photo-fallback rounded-2xl py-12 px-5">
         <p class="font-serifKr text-[13px] text-charcoal">갤러리 사진 (1.jpg ~ 34.jpg)</p>
         <p class="text-[11px] text-taupe mt-1.5 leading-relaxed">
           웹 호스팅 시 폴더 내 1.jpg~34.jpg가 자동으로 순서대로 표시됩니다.<br />
@@ -1104,7 +1048,7 @@
         removeUnlockListeners();
         try {
           await bgmAudio.play();
-          showToast('Sunlit String Waltz 재생 중');
+          showToast('Ever After 재생 중');
         } catch (err) {
           showToast('sunlit-string-waltz.mp3 파일을 찾을 수 없습니다');
         }
@@ -1312,19 +1256,14 @@
       }, 1200);
     }
 
-    // 6. Photo Gallery (4 Photos per Slide 2x2 Swipe Grid — No Opacity-0 Traps, Exact Ordering)
-    const PHOTOS_PER_SLIDE = 4;
+    // 6. Photo Gallery (3x3 Vertical Scroll Grid)
     const galleryActiveWrap = document.getElementById('gallery-active-wrap');
-    const gallerySlider = document.getElementById('gallery-slider');
-    const galleryDots = document.getElementById('gallery-dots');
-    const galleryCounter = document.getElementById('gallery-counter');
+    const galleryGrid = document.getElementById('gallery-grid');
     const galleryEmpty = document.getElementById('gallery-empty');
 
     let galleryPhotos = [];
-    let currentPageIndex = 0;
     let currentLightboxIndex = 0;
     let lastNavStep = 1;
-    let repackTimer = null;
 
     function buildNumberCandidates(num) {
       const base = String(num);
@@ -1343,87 +1282,27 @@
       return galleryPhotos.filter((p) => !p.failed);
     }
 
-    function buildPaginationUI() {
-      const totalPages = gallerySlider.children.length;
-
-      if (totalPages === 0) {
-        galleryActiveWrap.classList.add('hidden');
-        galleryEmpty.classList.remove('hidden');
-        return;
-      }
-
-      galleryActiveWrap.classList.remove('hidden');
-      galleryEmpty.classList.add('hidden');
-
-      if (currentPageIndex >= totalPages) {
-        currentPageIndex = Math.max(0, totalPages - 1);
-      }
-
-      galleryCounter.textContent = `${currentPageIndex + 1} / ${totalPages}`;
-
-      if (galleryDots.children.length !== totalPages) {
-        galleryDots.innerHTML = '';
-        for (let i = 0; i < totalPages; i++) {
-          const dot = document.createElement('button');
-          dot.type = 'button';
-          dot.setAttribute('aria-label', `${i + 1}페이지로 이동`);
-          dot.className = 'gallery-dot';
-          dot.onclick = () => goToPageIndex(i, 'smooth');
-          galleryDots.appendChild(dot);
-        }
-      }
-
-      Array.from(galleryDots.children).forEach((dot, idx) => {
-        dot.classList.toggle('is-active', idx === currentPageIndex);
-      });
-    }
-
-    function repackGalleryPages() {
-      const tiles = Array.from(gallerySlider.querySelectorAll('.gallery-tile'));
-      gallerySlider.innerHTML = '';
-
-      if (tiles.length === 0) {
-        buildPaginationUI();
-        return;
-      }
-
-      for (let i = 0; i < tiles.length; i += PHOTOS_PER_SLIDE) {
-        const page = document.createElement('div');
-        page.className = 'gallery-page shrink-0 w-full snap-center px-5';
-
-        const grid = document.createElement('div');
-        grid.className = 'grid grid-cols-2 gap-2.5';
-
-        tiles.slice(i, i + PHOTOS_PER_SLIDE).forEach((tile) => grid.appendChild(tile));
-        page.appendChild(grid);
-        gallerySlider.appendChild(page);
-      }
-
-      const totalPages = gallerySlider.children.length;
-      if (currentPageIndex >= totalPages) {
-        currentPageIndex = Math.max(0, totalPages - 1);
-      }
-      buildPaginationUI();
+    function updateGalleryVisibility() {
+      const hasTiles = galleryGrid.children.length > 0;
+      galleryActiveWrap.classList.toggle('hidden', !hasTiles);
+      galleryEmpty.classList.toggle('hidden', hasTiles);
     }
 
     function handlePhotoFailure(photoId) {
       const target = galleryPhotos.find((p) => p.id === photoId);
       if (target) target.failed = true;
 
-      const tileEl = gallerySlider.querySelector(`[data-tile-id="${photoId}"]`);
+      const tileEl = galleryGrid.querySelector(`[data-tile-id="${photoId}"]`);
       if (tileEl) tileEl.remove();
 
-      clearTimeout(repackTimer);
-      repackTimer = setTimeout(() => {
-        repackGalleryPages();
-      }, 120);
+      updateGalleryVisibility();
     }
 
     function createGalleryTile(photo) {
       const tile = document.createElement('button');
       tile.type = 'button';
       tile.dataset.tileId = photo.id;
-      tile.className = 'gallery-tile relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-linen border border-hairline/70 shadow-sm focus:outline-none active:scale-[0.98] transition-transform';
+      tile.className = 'gallery-tile relative aspect-square w-full rounded-lg overflow-hidden bg-linen border border-hairline/70 shadow-sm focus:outline-none active:scale-[0.98] transition-transform';
 
       const img = document.createElement('img');
       img.alt = photo.alt || `웨딩 사진 ${photo.id}`;
@@ -1447,66 +1326,15 @@
     }
 
     function renderGallery() {
-      clearTimeout(repackTimer);
-      gallerySlider.innerHTML = '';
-      galleryDots.innerHTML = '';
-      currentPageIndex = 0;
+      galleryGrid.innerHTML = '';
 
       const activePhotos = getActiveGalleryPhotos();
-      if (activePhotos.length === 0) {
-        buildPaginationUI();
-        return;
-      }
+      activePhotos.forEach((photo) => {
+        galleryGrid.appendChild(createGalleryTile(photo));
+      });
 
-      for (let i = 0; i < activePhotos.length; i += PHOTOS_PER_SLIDE) {
-        const page = document.createElement('div');
-        page.className = 'gallery-page shrink-0 w-full snap-center px-5';
-
-        const grid = document.createElement('div');
-        grid.className = 'grid grid-cols-2 gap-2.5';
-
-        activePhotos.slice(i, i + PHOTOS_PER_SLIDE).forEach((photo) => {
-          grid.appendChild(createGalleryTile(photo));
-        });
-
-        page.appendChild(grid);
-        gallerySlider.appendChild(page);
-      }
-
-      gallerySlider.scrollTo({ left: 0, behavior: 'auto' });
-      buildPaginationUI();
+      updateGalleryVisibility();
     }
-
-    function goToPageIndex(targetIdx, behavior = 'smooth') {
-      const pages = Array.from(gallerySlider.children);
-      if (pages.length === 0) return;
-      const safeIdx = (targetIdx + pages.length) % pages.length;
-      const targetPage = pages[safeIdx];
-      gallerySlider.scrollTo({ left: targetPage.offsetLeft, behavior });
-      currentPageIndex = safeIdx;
-      buildPaginationUI();
-    }
-
-    function slideGallery(step) {
-      goToPageIndex(currentPageIndex + step, 'smooth');
-    }
-
-    let sliderScrollTimer = null;
-    gallerySlider.addEventListener('scroll', () => {
-      clearTimeout(sliderScrollTimer);
-      sliderScrollTimer = setTimeout(() => {
-        const pages = Array.from(gallerySlider.children);
-        if (pages.length === 0) return;
-        const pageWidth = gallerySlider.clientWidth || 1;
-        const estimatedIdx = Math.round(gallerySlider.scrollLeft / pageWidth);
-        const clampedIdx = Math.max(0, Math.min(pages.length - 1, estimatedIdx));
-
-        if (clampedIdx !== currentPageIndex) {
-          currentPageIndex = clampedIdx;
-          buildPaginationUI();
-        }
-      }, 70);
-    }, { passive: true });
 
     // GitHub Repository Auto-Discovery
     async function discoverGitHubFiles() {
@@ -1729,11 +1557,6 @@
       const photo = activePhotos[currentLightboxIndex];
       lightboxImg.src = photo.src;
       document.getElementById('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${activePhotos.length}`;
-
-      const targetPage = Math.floor(currentLightboxIndex / PHOTOS_PER_SLIDE);
-      if (targetPage !== currentPageIndex) {
-        goToPageIndex(targetPage, 'auto');
-      }
 
       if (activePhotos.length > 1) {
         const nextIdx = (currentLightboxIndex + 1) % activePhotos.length;
