@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>한충호 ♥ 안현지 | 모바일 청첩장</title>
+
+  <!-- Open Graph Metadata for Link Sharing -->
+  <meta property="og:title" content="한충호 ♥ 안현지 결혼식에 초대합니다" />
+  <meta property="og:description" content="2027년 1월 30일 토요일 오후 12시 40분 · KDW웨딩홀" />
+  <meta property="og:image" content="./메인사진 01.jpg" />
+
+  <!-- Preload Hero Image for Instant First Paint -->
+  <link rel="preload" as="image" href="./메인사진 01.jpg" fetchpriority="high" />
+
+  <!-- Google Fonts: Cormorant Garamond, Noto Serif KR, Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stoneBg: '#EFECE6',
+            ivory: '#FAF9F6',
+            linen: '#F3F0EA',
+            charcoal: '#2C2A29',
+            taupe: '#8C7B6B',
+            champagne: '#B8A99A',
+            hairline: '#E6E1D9',
+          },
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', 'serif'],
+            serifKr: ['"Noto Serif KR"', 'serif'],
+            sansKr: ['"Noto Sans KR"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Typography & Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+      background-color: #EFECE6;
+      color: #2C2A29;
+      font-family: 'Noto Sans KR', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #EFECE6;
+    }
+
+    /* Mobile-First Centered Editorial Container */
+    .invitation-shell {
+      max-width: 430px;
+      margin: 0 auto;
+      background-color: #FAF9F6;
+      min-height: 100vh;
+      box-shadow: 0 12px 48px rgba(44, 42, 41, 0.08);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Minimalist Editorial Photo Placeholder */
+    .photo-fallback {
+      background: linear-gradient(145deg, #F5F2EC 0%, #EBE5DC 100%);
+      border: 1px solid #E2DBD2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* BGM Wave Animation */
+    .bgm-bar {
+      width: 2px;
+      background-color: #2C2A29;
+      border-radius: 999px;
+      transition: height 0.2s ease;
+    }
+    .bgm-playing .bgm-bar-1 { animation: wave 0.85s ease-in-out infinite; }
+    .bgm-playing .bgm-bar-2 { animation: wave 0.85s ease-in-out 0.2s infinite; }
+    .bgm-playing .bgm-bar-3 { animation: wave 0.85s ease-in-out 0.4s infinite; }
+
+    @keyframes wave {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
+
+    /* Accordion Smooth Transition */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 560px;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Modal Backdrop Fade */
+    .modal-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-overlay.active .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Toast Notification */
+    #toast {
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Upright Heart (No Italic) */
+    .upright-heart {
+      font-style: normal !important;
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif !important;
+      font-weight: 400;
+      display: inline-block;
+      transform: none !important;
+    }
+
+    /* Hide Scrollbar for Horizontal Slider */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Gallery Page Dot Indicator */
+    .gallery-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #DED7CD;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gallery-dot.is-active {
+      width: 18px;
+      background-color: #8C7B6B;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Music Audio Element -->
+  <audio id="bgm" src="./sunlit-string-waltz.mp3" loop autoplay playsinline preload="auto"></audio>
+
+  <!-- Main Mobile Invitation Container -->
+  <main class="invitation-shell pb-14">
+
+    <!-- 1. Scroll Progress Bar & Floating BGM Toggle ("Sunlit String Waltz") -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 pointer-events-none">
+      <div class="w-full h-[2px] bg-hairline/50">
+        <div id="scroll-progress" class="h-full bg-taupe w-0 transition-all duration-100"></div>
+      </div>
+
+      <div class="flex justify-end p-4">
+        <button
+          id="bgm-toggle"
+          type="button"
+          aria-label="Sunlit String Waltz 배경음악 재생 및 정지"
+          class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-ivory/90 backdrop-blur-md border border-hairline shadow-sm text-charcoal hover:bg-linen transition"
+        >
+          <span id="bgm-icon" class="text-[10px] text-taupe">▶</span>
+          <span class="font-editorial text-[12px] tracking-[0.06em]">Sunlit String Waltz</span>
+          <span id="bgm-bars" class="flex items-end gap-[2.5px] h-[13px]">
+            <span class="bgm-bar bgm-bar-1 h-[4px]"></span>
+            <span class="bgm-bar bgm-bar-2 h-[8px]"></span>
+            <span class="bgm-bar bgm-bar-3 h-[5px]"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Hero Cover Section (메인사진 01.jpg) -->
+    <section class="pt-16 pb-14 px-6 text-center">
+      <p class="font-editorial text-[12px] tracking-[0.3em] text-taupe uppercase mb-3">
+        Wedding Invitation
+      </p>
+
+      <h1 class="font-serifKr text-[24px] font-normal tracking-[0.18em] text-charcoal mb-6">
+        한충호 <span class="upright-heart text-taupe text-[17px] mx-1.5">♥</span> 안현지
+      </h1>
+
+      <!-- Main Hero Photo Frame -->
+      <div class="relative aspect-[3/4] w-full rounded-[22px] overflow-hidden bg-linen border border-hairline/80 shadow-sm">
+        <img
+          id="main-photo"
+          src="./메인사진 01.jpg"
+          alt="한충호 ♥ 안현지 메인 웨딩 사진"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-full object-cover object-center"
+        />
+        <div id="main-photo-fallback" class="hidden absolute inset-0 photo-fallback p-6">
+          <p class="font-editorial text-[14px] tracking-[0.2em] text-taupe uppercase">Main Photo</p>
+          <p class="font-serifKr text-[13px] text-charcoal mt-2">메인사진 01.jpg</p>
+          <p class="text-[11px] text-taupe mt-1.5 leading-relaxed">
+            하단의 미리보기 버튼으로 사진을 연결하거나<br />호스팅 폴더에 함께 업로드해 주세요.
+          </p>
+        </div>
+      </div>
+
+      <!-- Ceremony Date & Venue Summary -->
+      <div class="mt-8 space-y-1.5">
+        <p class="font-editorial text-[15px] tracking-[0.18em] text-charcoal">
+          2027. 01. 30. SAT PM 12:40
+        </p>
+        <p class="font-serifKr text-[13px] text-taupe tracking-[0.08em]">
+          KDW웨딩홀
+        </p>
+      </div>
+    </section>
+
+    <div class="w-12 h-[1px] bg-hairline mx-auto"></div>
+
+    <!-- 3. Greeting & Family Section (초대의 글) -->
+    <section class="py-16 px-8 text-center reveal">
+      <svg class="w-9 h-9 mx-auto mb-5 text-taupe/80" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1">
+        <path d="M24 42V10" stroke-linecap="round" />
+        <path d="M24 24C19 22 16 18 16 13C21 13 24 17 24 24Z" />
+        <path d="M24 28C29 26 32 22 32 17C27 17 24 21 24 28Z" />
+        <circle cx="24" cy="8" r="1.5" fill="currentColor" />
+      </svg>
+
+      <p class="font-editorial text-[11px] tracking-[0.26em] text-taupe uppercase">Invitation</p>
+      <h2 class="font-serifKr text-[18px] text-charcoal tracking-[0.14em] mt-1.5 mb-8">소중한 분들을 초대합니다</h2>
+
+      <div class="font-serifKr text-[14px] text-charcoal/90 leading-[2.2] space-y-5 font-light">
+        <p>
+          스무번째 맞이하는 새로운 계절에는<br />
+          서로 평생의 반려가 되고자 합니다.
+        </p>
+        <p>
+          추운 겨울날, 저희의 새로운 시작에<br />
+          귀한 발걸음으로 축복해 주신다면<br />
+          더없는 기쁨으로 간직하겠습니다.
+        </p>
+      </div>
+
+      <!-- Parents & Couple Notation -->
+      <div class="mt-10 py-6 px-4 bg-linen/70 rounded-2xl border border-hairline/80 font-serifKr text-[14px] text-charcoal space-y-2.5">
+        <p>
+          <span class="tracking-widest">한희태 · 장은자</span>
+          <span class="text-[12px] text-taupe mx-1.5">의 아들</span>
+          <span class="font-semibold tracking-widest">한충호</span>
+        </p>
+        <p>
+          <span class="tracking-widest">안희준 · 박미연</span>
+          <span class="text-[12px] text-taupe mx-1.5">의 딸</span>
+          <span class="font-semibold tracking-widest">안현지</span>
+        </p>
+      </div>
+
+      <!-- Contact Hosts Button -->
+      <button
+        type="button"
+        onclick="openModal('contact-modal')"
+        class="mt-7 inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full border border-champagne/80 bg-ivory text-[13px] font-serifKr text-charcoal tracking-wider hover:bg-linen transition"
+      >
+        <svg class="w-4 h-4 text-taupe" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+        </svg>
+        연락하기
+      </button>
+    </section>
+
+    <div class="w-12 h-[1px] bg-hairline mx-auto"></div>
+
+    <!-- 4. Calendar & D-Day Section (예식 일시) -->
+    <section class="py-16 px-7 text-center reveal">
+      <p class="font-editorial text-[11px] tracking-[0.26em] text-taupe uppercase">Wedding Day</p>
+      <h2 class="font-serifKr text-[17px] text-charcoal tracking-[0.12em] mt-1.5">2027년 1월 30일 토요일</h2>
+      <p class="font-serifKr text-[13px] text-taupe mt-1">오후 12시 40분</p>
+
+      <!-- Minimalist January 2027 Calendar -->
+      <div class="mt-8 py-6 px-4 bg-linen/60 rounded-2xl border border-hairline/80">
+        <p class="font-editorial text-[18px] tracking-[0.2em] text-charcoal mb-5">JANUARY 2027</p>
+
+        <div class="grid grid-cols-7 text-[11px] font-editorial tracking-widest text-taupe mb-3">
+          <span class="text-[#B57B72]">SUN</span>
+          <span>MON</span>
+          <span>TUE</span>
+          <span>WED</span>
+          <span>THU</span>
+          <span>FRI</span>
+          <span>SAT</span>
+        </div>
+
+        <div id="calendar-grid" class="grid grid-cols-7 gap-y-2 text-[13px] font-serifKr text-charcoal"></div>
+      </div>
+
+      <!-- Live D-Day Countdown -->
+      <div class="mt-8">
+        <div class="grid grid-cols-4 gap-2.5 max-w-[300px] mx-auto">
+          <div class="bg-linen/80 border border-hairline rounded-xl py-3">
+            <div id="cd-days" class="font-editorial text-[24px] text-charcoal leading-none">00</div>
+            <div class="text-[10px] tracking-[0.15em] text-taupe mt-1.5 uppercase">Days</div>
+          </div>
+          <div class="bg-linen/80 border border-hairline rounded-xl py-3">
+            <div id="cd-hours" class="font-editorial text-[24px] text-charcoal leading-none">00</div>
+            <div class="text-[10px] tracking-[0.15em] text-taupe mt-1.5 uppercase">Hour</div>
+          </div>
+          <div class="bg-linen/80 border border-hairline rounded-xl py-3">
+            <div id="cd-mins" class="font-editorial text-[24px] text-charcoal leading-none">00</div>
+            <div class="text-[10px] tracking-[0.15em] text-taupe mt-1.5 uppercase">Min</div>
+          </div>
+          <div class="bg-linen/80 border border-hairline rounded-xl py-3">
+            <div id="cd-secs" class="font-editorial text-[24px] text-charcoal leading-none">00</div>
+            <div class="text-[10px] tracking-[0.15em] text-taupe mt-1.5 uppercase">Sec</div>
+          </div>
+        </div>
+        <p id="dday-text" class="mt-4 font-serifKr text-[13px] text-taupe">
+          한충호 <span class="upright-heart">♥</span> 안현지 결혼식이 <span class="text-charcoal font-semibold" id="dday-inline">0</span>일 남았습니다.
+        </p>
+      </div>
+    </section>
+
+    <div class="w-12 h-[1px] bg-hairline mx-auto"></div>
+
+    <!-- 5. Wedding Gallery Section (4 Photos per Slide 2x2 Swipe Grid: 1.jpg ~ 34.jpg) -->
+    <section class="py-16 text-center reveal">
+      <div class="px-6">
+        <p class="font-editorial text-[11px] tracking-[0.26em] text-taupe uppercase">Gallery</p>
+        <h2 class="font-serifKr text-[18px] text-charcoal tracking-[0.14em] mt-1.5 mb-7">우리의 소중한 순간</h2>
+      </div>
+
+      <!-- Gallery Active Wrapper -->
+      <div id="gallery-active-wrap">
+        <!-- Horizontal 2x2 Page Slider -->
+        <div
+          id="gallery-slider"
+          class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth w-full"
+        ></div>
+
+        <!-- Bottom Navigation Controls (Prev Arrow, Dots + Page Counter, Next Arrow) -->
+        <div class="mt-5 px-6 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onclick="slideGallery(-1)"
+            aria-label="이전 페이지"
+            class="w-9 h-9 rounded-full bg-ivory border border-hairline flex items-center justify-center text-charcoal shadow-sm hover:bg-linen transition shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <div class="flex flex-col items-center gap-2 min-w-0">
+            <div id="gallery-dots" class="flex items-center justify-center flex-wrap gap-1.5"></div>
+            <span id="gallery-counter" class="font-editorial text-[12px] tracking-[0.18em] text-taupe">1 / 9</span>
+          </div>
+
+          <button
+            type="button"
+            onclick="slideGallery(1)"
+            aria-label="다음 페이지"
+            class="w-9 h-9 rounded-full bg-ivory border border-hairline flex items-center justify-center text-charcoal shadow-sm hover:bg-linen transition shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State (Only shown if no gallery images could be loaded yet) -->
+      <div id="gallery-empty" class="hidden mx-6 photo-fallback rounded-2xl py-12 px-5">
+        <p class="font-serifKr text-[13px] text-charcoal">갤러리 사진 (1.jpg ~ 34.jpg)</p>
+        <p class="text-[11px] text-taupe mt-1.5 leading-relaxed">
+          웹 호스팅 시 폴더 내 1.jpg~34.jpg가 자동으로 순서대로 표시됩니다.<br />
+          지금 미리 보시려면 하단 버튼으로 사진들을 선택해 주세요.
+        </p>
+      </div>
+    </section>
+
+    <div class="w-12 h-[1px] bg-hairline mx-auto"></div>
+
+    <!-- 6. Location & Directions Section (오시는 길) -->
+    <section class="py-16 px-7 reveal">
+      <div class="text-center">
+        <p class="font-editorial text-[11px] tracking-[0.26em] text-taupe uppercase">Location</p>
+        <h2 class="font-serifKr text-[18px] text-charcoal tracking-[0.14em] mt-1.5">오시는 길</h2>
+
+        <p id="venue-name" class="font-serifKr text-[16px] text-charcoal font-medium mt-6">KDW웨딩홀</p>
+        <p class="text-[13px] text-taupe mt-1">지하철 5호선 강동역 3번 출구 인근</p>
+
+        <button
+          type="button"
+          onclick="copyText('KDW웨딩홀', '예식장명이 복사되었습니다')"
+          class="mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-hairline bg-linen/70 text-[12px] text-charcoal hover:bg-linen transition"
+        >
+          <svg class="w-3.5 h-3.5 text-taupe" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="11" height="11" rx="2" />
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+          </svg>
+          예식장명 복사
+        </button>
+      </div>
+
+      <!-- Venue Map Card (약도.png + Fallback Vector Map + Tap to Zoom) -->
+      <div
+        onclick="openMapModal()"
+        role="button"
+        tabindex="0"
+        aria-label="KDW웨딩홀 약도 크게 보기"
+        class="mt-7 bg-white rounded-2xl border border-hairline p-3 shadow-sm cursor-pointer group relative overflow-hidden"
+      >
+        <img
+          id="venue-map-img"
+          src="./약도.png"
+          alt="KDW웨딩홀 약도"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-auto rounded-xl object-contain block"
+        />
+
+        <!-- Clean Vector Fallback Map (Matching 약도.png layout) -->
+        <div id="venue-map-fallback" class="hidden w-full rounded-xl bg-white p-2">
+          <svg viewBox="0 0 600 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Roads -->
+            <g stroke="#D5D5D5" stroke-width="10" stroke-linecap="round">
+              <line x1="110" y1="68" x2="520" y2="68" />
+              <line x1="110" y1="235" x2="520" y2="235" />
+              <line x1="160" y1="22" x2="160" y2="280" />
+              <line x1="375" y1="22" x2="375" y2="280" />
+              <line x1="495" y1="22" x2="495" y2="280" />
+            </g>
+
+            <!-- Cheonho Station (5, 8) -->
+            <circle cx="160" cy="68" r="36" fill="#FFFFFF" stroke="#555555" stroke-width="3.5" />
+            <circle cx="148" cy="56" r="10" fill="#555555" />
+            <text x="148" y="60" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600" font-family="Noto Sans KR, sans-serif">5</text>
+            <circle cx="172" cy="56" r="10" fill="#555555" />
+            <text x="172" y="60" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600" font-family="Noto Sans KR, sans-serif">8</text>
+            <text x="160" y="84" text-anchor="middle" fill="#222222" font-size="14" font-weight="600" font-family="Noto Sans KR, sans-serif">천호역</text>
+
+            <!-- Gangdong Station (5) -->
+            <circle cx="375" cy="68" r="36" fill="#FFFFFF" stroke="#555555" stroke-width="3.5" />
+            <circle cx="375" cy="56" r="10" fill="#555555" />
+            <text x="375" y="60" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600" font-family="Noto Sans KR, sans-serif">5</text>
+            <text x="375" y="84" text-anchor="middle" fill="#222222" font-size="14" font-weight="600" font-family="Noto Sans KR, sans-serif">강동역</text>
+
+            <!-- Exit 3 & Hospital Markers -->
+            <circle cx="340" cy="94" r="4" fill="#999999" />
+            <text x="332" y="99" text-anchor="end" fill="#222222" font-size="13" font-weight="600" font-family="Noto Sans KR, sans-serif">3번출구</text>
+
+            <circle cx="406" cy="36" r="4" fill="#999999" />
+            <text x="413" y="41" text-anchor="start" fill="#222222" font-size="12" font-family="Noto Sans KR, sans-serif">강동성심병원</text>
+
+            <!-- KDW Box -->
+            <rect x="290" y="126" width="74" height="36" fill="#FFFFFF" stroke="#9B3B2B" stroke-width="3" />
+            <text x="327" y="150" text-anchor="middle" fill="#111111" font-size="17" font-weight="700" font-family="Noto Sans KR, sans-serif">KDW</text>
+
+            <!-- Labels -->
+            <text x="98" y="64" text-anchor="end" fill="#222222" font-size="12" font-family="Noto Sans KR, sans-serif">천호대교</text>
+            <text x="98" y="81" text-anchor="end" fill="#222222" font-size="12" font-family="Noto Sans KR, sans-serif">구리·남양주</text>
+            <text x="172" y="118" text-anchor="start" fill="#222222" font-size="12" font-family="Noto Sans KR, sans-serif">천호사거리</text>
+
+            <text x="530" y="64" text-anchor="start" fill="#222222" font-size="12" font-family="Noto Sans KR, sans-serif">상일 IC</text>
+            <text x="530" y="81" text-anchor="start" fill="#222222" font-size="12" font-family="Noto Sans KR, sans-serif">남양주·중부</text>
+
+            <text x="98" y="230" text-anchor="end" fill="#222222" font-size="12" font-family="Noto Sans KR, sans-serif">올림픽대교</text>
+            <text x="98" y="247" text-anchor="end" fill="#222222" font-size="12" font-family="Noto Sans KR, sans-serif">여의도·김포공항</text>
+            <text x="172" y="266" text-anchor="start" fill="#222222" font-size="12" font-family="Noto Sans KR, sans-serif">풍납사거리</text>
+
+            <text x="530" y="240" text-anchor="start" fill="#222222" font-size="12" font-family="Noto Sans KR, sans-serif">서하남 IC</text>
+
+            <text x="160" y="302" text-anchor="middle" fill="#222222" font-size="13" font-family="Noto Sans KR, sans-serif">잠실역</text>
+            <text x="375" y="302" text-anchor="middle" fill="#222222" font-size="13" font-family="Noto Sans KR, sans-serif">올림픽공원</text>
+            <text x="495" y="302" text-anchor="middle" fill="#222222" font-size="12" font-family="Noto Sans KR, sans-serif">송파·수서 IC·안양</text>
+          </svg>
+        </div>
+
+        <div class="mt-2 pt-2 border-t border-hairline/60 flex items-center justify-center gap-1.5 text-[11px] text-taupe group-hover:text-charcoal transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+          </svg>
+          약도 터치 시 크게 보기
+        </div>
+      </div>
+
+      <!-- Map App Quick-Launch Buttons -->
+      <div class="grid grid-cols-3 gap-2 mt-3">
+        <a
+          href="https://map.naver.com/p/search/KDW%EC%9B%A8%EB%94%A9%ED%99%80"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-2.5 text-center rounded-xl border border-hairline bg-ivory text-[12px] text-charcoal hover:bg-linen transition"
+        >
+          네이버 지도
+        </a>
+        <a
+          href="https://map.kakao.com/?q=KDW%EC%9B%A8%EB%94%A9%ED%99%80"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-2.5 text-center rounded-xl border border-hairline bg-ivory text-[12px] text-charcoal hover:bg-linen transition"
+        >
+          카카오맵
+        </a>
+        <a
+          href="https://apis.openapi.sk.com/tmap/app/routes?appKey=&name=KDW%EC%9B%A8%EB%94%A9%ED%99%80"
+          onclick="event.preventDefault(); openTmap();"
+          class="py-2.5 text-center rounded-xl border border-hairline bg-ivory text-[12px] text-charcoal hover:bg-linen transition"
+        >
+          티맵
+        </a>
+      </div>
+
+      <!-- Transportation Guide -->
+      <div class="mt-8 space-y-5 text-[13px] leading-relaxed border-t border-hairline pt-6">
+        <div>
+          <h3 class="font-serifKr text-charcoal font-medium mb-1">지하철 안내</h3>
+          <p class="text-taupe">5호선 강동역 3번 출구 도보 이동 (천호역 5·8호선 인근)</p>
+        </div>
+        <div>
+          <h3 class="font-serifKr text-charcoal font-medium mb-1">자가용 안내</h3>
+          <p class="text-taupe">내비게이션에 'KDW웨딩홀'을 검색해 주세요. (올림픽대교, 천호대교, 상일 IC, 서하남 IC 방면)</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-12 h-[1px] bg-hairline mx-auto"></div>
+
+    <!-- 7. Account Information (마음 전하실 곳) -->
+    <section class="py-16 px-7 reveal">
+      <div class="text-center mb-8">
+        <p class="font-editorial text-[11px] tracking-[0.26em] text-taupe uppercase">Account</p>
+        <h2 class="font-serifKr text-[18px] text-charcoal tracking-[0.14em] mt-1.5">마음 전하실 곳</h2>
+        <p class="text-[12px] text-taupe mt-2.5 leading-relaxed">
+          참석이 어려우신 분들을 위해<br />계좌번호를 기재하였습니다. 너그러운 양해 부탁드립니다.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Groom Side Accordion -->
+        <div class="accordion-item rounded-2xl border border-hairline bg-ivory overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleAccordion(this)"
+            class="w-full flex items-center justify-between px-5 py-4 text-left bg-linen/60 hover:bg-linen transition"
+          >
+            <span class="font-serifKr text-[14px] text-charcoal">신랑측 계좌번호</span>
+            <svg class="accordion-chevron w-4 h-4 text-taupe transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="divide-y divide-hairline/70 px-5 text-[13px]">
+              <div class="py-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-taupe text-[11px]">신랑 한충호</p>
+                  <p class="text-charcoal mt-0.5">국민은행 478702-01-163105</p>
+                </div>
+                <button type="button" onclick="copyText('국민은행 478702-01-163105', '계좌번호가 복사되었습니다')" class="px-3.5 py-1.5 rounded-lg bg-linen text-[11px] text-charcoal hover:bg-hairline transition shrink-0">복사</button>
+              </div>
+              <div class="py-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-taupe text-[11px]">아버지 한희태</p>
+                  <p class="text-charcoal mt-0.5">국민은행 515502-01-020912</p>
+                </div>
+                <button type="button" onclick="copyText('국민은행 515502-01-020912', '계좌번호가 복사되었습니다')" class="px-3.5 py-1.5 rounded-lg bg-linen text-[11px] text-charcoal hover:bg-hairline transition shrink-0">복사</button>
+              </div>
+              <div class="py-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-taupe text-[11px]">어머니 장은자</p>
+                  <p class="text-charcoal mt-0.5">국민은행 912225-01-013262</p>
+                </div>
+                <button type="button" onclick="copyText('국민은행 912225-01-013262', '계좌번호가 복사되었습니다')" class="px-3.5 py-1.5 rounded-lg bg-linen text-[11px] text-charcoal hover:bg-hairline transition shrink-0">복사</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bride Side Accordion -->
+        <div class="accordion-item rounded-2xl border border-hairline bg-ivory overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleAccordion(this)"
+            class="w-full flex items-center justify-between px-5 py-4 text-left bg-linen/60 hover:bg-linen transition"
+          >
+            <span class="font-serifKr text-[14px] text-charcoal">신부측 계좌번호</span>
+            <svg class="accordion-chevron w-4 h-4 text-taupe transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="divide-y divide-hairline/70 px-5 text-[13px]">
+              <div class="py-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-taupe text-[11px]">신부 안현지</p>
+                  <p class="text-charcoal mt-0.5">신한은행 110540252317</p>
+                </div>
+                <button type="button" onclick="copyText('신한은행 110540252317', '계좌번호가 복사되었습니다')" class="px-3.5 py-1.5 rounded-lg bg-linen text-[11px] text-charcoal hover:bg-hairline transition shrink-0">복사</button>
+              </div>
+              <div class="py-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-taupe text-[11px]">아버지 안희준</p>
+                  <p class="text-charcoal mt-0.5">농협중앙회 888-02-030656</p>
+                </div>
+                <button type="button" onclick="copyText('농협중앙회 888-02-030656', '계좌번호가 복사되었습니다')" class="px-3.5 py-1.5 rounded-lg bg-linen text-[11px] text-charcoal hover:bg-hairline transition shrink-0">복사</button>
+              </div>
+              <div class="py-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-taupe text-[11px]">어머니 박미연</p>
+                  <p class="text-charcoal mt-0.5">경남은행 538-22-0788604</p>
+                </div>
+                <button type="button" onclick="copyText('경남은행 538-22-0788604', '계좌번호가 복사되었습니다')" class="px-3.5 py-1.5 rounded-lg bg-linen text-[11px] text-charcoal hover:bg-hairline transition shrink-0">복사</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-12 h-[1px] bg-hairline mx-auto"></div>
+
+    <!-- 8. RSVP & Guestbook Section (참석 의사 전달 & 축하 메시지) -->
+    <section class="py-16 px-7 reveal">
+      <!-- RSVP Box -->
+      <div class="text-center p-6 rounded-2xl bg-linen/70 border border-hairline/80 mb-12">
+        <p class="font-editorial text-[11px] tracking-[0.26em] text-taupe uppercase">R.S.V.P</p>
+        <h2 class="font-serifKr text-[17px] text-charcoal tracking-[0.12em] mt-1">참석 의사 전달</h2>
+        <p class="text-[12px] text-taupe mt-2.5 leading-relaxed">
+          귀한 발걸음을 해주시는 분들을 정성껏 모실 수 있도록<br />참석 여부를 미리 알려주시면 감사하겠습니다.
+        </p>
+        <button
+          type="button"
+          onclick="openModal('rsvp-modal')"
+          class="mt-5 w-full py-3 rounded-xl bg-charcoal text-ivory text-[13px] font-serifKr tracking-wider hover:bg-charcoal/90 transition"
+        >
+          참석 여부 전달하기 (RSVP)
+        </button>
+      </div>
+
+      <!-- Guestbook -->
+      <div>
+        <div class="text-center mb-6">
+          <p class="font-editorial text-[11px] tracking-[0.26em] text-taupe uppercase">Guestbook</p>
+          <h2 class="font-serifKr text-[18px] text-charcoal tracking-[0.14em] mt-1">축하 메시지</h2>
+        </div>
+
+        <form id="guestbook-form" class="space-y-2.5 mb-6 bg-linen/50 p-4 rounded-2xl border border-hairline/70">
+          <input
+            type="text"
+            id="gb-name"
+            placeholder="성함을 입력해 주세요"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-hairline text-[13px] text-charcoal placeholder:text-taupe/70 focus:outline-none focus:border-taupe"
+          />
+          <textarea
+            id="gb-message"
+            rows="3"
+            placeholder="따뜻한 축하의 말씀을 남겨주세요"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-hairline text-[13px] text-charcoal placeholder:text-taupe/70 focus:outline-none focus:border-taupe resize-none"
+          ></textarea>
+          <button
+            type="submit"
+            class="w-full py-2.5 rounded-xl bg-taupe/20 border border-taupe/40 text-charcoal text-[13px] font-serifKr hover:bg-taupe/30 transition"
+          >
+            축하 메시지 남기기
+          </button>
+        </form>
+
+        <div id="guestbook-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 9. Ending Photo & Footer -->
+    <footer class="pt-4 pb-16 px-6 text-center reveal">
+      <div class="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-linen border border-hairline/70 mb-6 shadow-sm">
+        <img
+          id="ending-photo"
+          src="./엔딩사진.jpg"
+          alt="한충호 ♥ 안현지 엔딩 사진"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-full object-cover object-center"
+        />
+        <!-- Subtle Dark Gradient Overlay & Closing Message -->
+        <div id="ending-overlay" class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/20 to-transparent flex flex-col justify-end p-5 text-left">
+          <p class="font-serifKr text-[13px] text-ivory/95 tracking-wide drop-shadow">
+            저희의 새로운 시작을 축복해 주셔서 감사합니다.
+          </p>
+        </div>
+        <!-- Fallback if local image is missing -->
+        <div id="ending-photo-fallback" class="hidden absolute inset-0 photo-fallback p-5">
+          <p class="font-serifKr text-[13px] text-charcoal">엔딩사진.jpg</p>
+          <p class="text-[11px] text-taupe mt-1">저희의 새로운 시작을 축복해 주셔서 감사합니다.</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="copyShareLink()"
+        class="w-full py-3.5 rounded-xl border border-hairline bg-linen/80 text-[13px] font-serifKr text-charcoal tracking-wider hover:bg-linen transition flex items-center justify-center gap-2"
+      >
+        <svg class="w-4 h-4 text-taupe" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+        </svg>
+        청첩장 링크 복사하기
+      </button>
+
+      <p class="mt-9 font-editorial text-[11px] tracking-[0.2em] text-taupe/80 uppercase">
+        © 2027 CHUNGHO &amp; HYEONJI. All Rights Reserved.
+      </p>
+    </footer>
+  </main>
+
+  <!-- 10. Smart Local Preview Loader Bar -->
+  <div id="local-preview-bar" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 p-3 bg-charcoal/95 backdrop-blur-md text-ivory border-t border-white/10 shadow-2xl">
+    <div class="flex items-center justify-between gap-3">
+      <div class="text-left">
+        <p class="text-[11px] font-medium text-ivory">미리보기 모드 (로컬 파일 연결)</p>
+        <p class="text-[10px] text-ivory/70">메인·1~34·약도·엔딩·BGM을 선택하세요</p>
+      </div>
+      <label class="shrink-0 cursor-pointer px-3.5 py-2 rounded-lg bg-ivory text-charcoal text-[11px] font-medium hover:bg-linen transition">
+        내 사진·약도·음원 불러와 미리보기
+        <input id="local-file-input" type="file" multiple accept="image/*,audio/*" class="hidden" />
+      </label>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Contact Hosts Modal -->
+  <div id="contact-modal" class="modal-overlay fixed inset-0 z-50 bg-charcoal/45 backdrop-blur-[2px] flex items-center justify-center p-5" onclick="backdropClose(event, 'contact-modal')">
+    <div class="modal-panel w-full max-w-[360px] bg-ivory rounded-2xl border border-hairline p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serifKr text-[16px] text-charcoal">연락하기</h3>
+        <button type="button" onclick="closeModal('contact-modal')" class="text-taupe hover:text-charcoal p-1" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="space-y-5 text-[13px]">
+        <!-- Groom Side -->
+        <div>
+          <p class="text-[11px] tracking-widest text-taupe mb-2.5 pb-1 border-b border-hairline">신랑측</p>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span>신랑 <strong class="font-medium ml-1">한충호</strong></span>
+              <div class="flex gap-1.5">
+                <a href="tel:010-8424-5809" class="px-3 py-1 rounded-lg bg-linen text-[11px] text-charcoal">전화</a>
+                <a href="sms:010-8424-5809" class="px-3 py-1 rounded-lg border border-hairline text-[11px] text-charcoal">문자</a>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>아버지 <strong class="font-medium ml-1">한희태</strong></span>
+              <div class="flex gap-1.5">
+                <a href="tel:010-2203-5803" class="px-3 py-1 rounded-lg bg-linen text-[11px] text-charcoal">전화</a>
+                <a href="sms:010-2203-5803" class="px-3 py-1 rounded-lg border border-hairline text-[11px] text-charcoal">문자</a>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>어머니 <strong class="font-medium ml-1">장은자</strong></span>
+              <div class="flex gap-1.5">
+                <a href="tel:010-2280-5809" class="px-3 py-1 rounded-lg bg-linen text-[11px] text-charcoal">전화</a>
+                <a href="sms:010-2280-5809" class="px-3 py-1 rounded-lg border border-hairline text-[11px] text-charcoal">문자</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bride Side -->
+        <div>
+          <p class="text-[11px] tracking-widest text-taupe mb-2.5 pb-1 border-b border-hairline">신부측</p>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span>신부 <strong class="font-medium ml-1">안현지</strong></span>
+              <div class="flex gap-1.5">
+                <a href="tel:010-8567-3240" class="px-3 py-1 rounded-lg bg-linen text-[11px] text-charcoal">전화</a>
+                <a href="sms:010-8567-3240" class="px-3 py-1 rounded-lg border border-hairline text-[11px] text-charcoal">문자</a>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>아버지 <strong class="font-medium ml-1">안희준</strong></span>
+              <div class="flex gap-1.5">
+                <a href="tel:010-2012-1117" class="px-3 py-1 rounded-lg bg-linen text-[11px] text-charcoal">전화</a>
+                <a href="sms:010-2012-1117" class="px-3 py-1 rounded-lg border border-hairline text-[11px] text-charcoal">문자</a>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>어머니 <strong class="font-medium ml-1">박미연</strong></span>
+              <div class="flex gap-1.5">
+                <a href="tel:010-5377-3234" class="px-3 py-1 rounded-lg bg-linen text-[11px] text-charcoal">전화</a>
+                <a href="sms:010-5377-3234" class="px-3 py-1 rounded-lg border border-hairline text-[11px] text-charcoal">문자</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enlarged Venue Map Modal -->
+  <div id="map-modal" class="modal-overlay fixed inset-0 z-50 bg-charcoal/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="backdropClose(event, 'map-modal')">
+    <div class="modal-panel w-full max-w-[420px] bg-white rounded-2xl p-4 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serifKr text-[15px] text-charcoal">KDW웨딩홀 약도</h3>
+        <button type="button" onclick="closeModal('map-modal')" class="text-taupe hover:text-charcoal p-1" aria-label="닫기">✕</button>
+      </div>
+      <div id="map-modal-content" class="w-full overflow-hidden rounded-xl border border-hairline bg-white"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Swipeable Gallery Lightbox Modal (Aspect-Ratio Preserved, Full Viewport) -->
+  <div id="lightbox-modal" class="modal-overlay fixed inset-0 z-50 bg-black/95 flex items-center justify-center" onclick="backdropClose(event, 'lightbox-modal')">
+    <div class="modal-panel relative w-screen h-[100dvh] flex items-center justify-center overflow-hidden">
+      <!-- Floating Top Bar -->
+      <div class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-5 py-4 bg-gradient-to-b from-black/70 via-black/30 to-transparent text-white">
+        <span id="lightbox-counter" class="font-editorial text-[16px] tracking-[0.2em]">1 / 1</span>
+        <button
+          type="button"
+          onclick="closeModal('lightbox-modal')"
+          aria-label="닫기"
+          class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/25 transition text-[15px]"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Full-Viewport Image Container with Touch Swipe -->
+      <div id="lightbox-touch-area" class="w-full h-full flex items-center justify-center" onclick="if (event.target === this) closeModal('lightbox-modal')">
+        <img
+          id="lightbox-img"
+          src=""
+          alt="웨딩 갤러리 전체 화면 사진"
+          class="w-full h-full object-contain select-none"
+        />
+      </div>
+
+      <!-- Subtle Floating Prev / Next Arrows -->
+      <button
+        type="button"
+        onclick="navigateLightbox(-1)"
+        aria-label="이전 사진"
+        class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 backdrop-blur-sm text-white/90 flex items-center justify-center hover:bg-black/60 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        onclick="navigateLightbox(1)"
+        aria-label="다음 사진"
+        class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 backdrop-blur-sm text-white/90 flex items-center justify-center hover:bg-black/60 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- Subtle Bottom Hint -->
+      <div class="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-sm text-[11px] text-white/75 tracking-wide">
+        좌우로 스와이프하여 이동
+      </div>
+    </div>
+  </div>
+
+  <!-- RSVP Modal -->
+  <div id="rsvp-modal" class="modal-overlay fixed inset-0 z-50 bg-charcoal/45 backdrop-blur-[2px] flex items-center justify-center p-5" onclick="backdropClose(event, 'rsvp-modal')">
+    <div class="modal-panel w-full max-w-[370px] bg-ivory rounded-2xl border border-hairline p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serifKr text-[16px] text-charcoal">참석 여부 전달하기</h3>
+        <button type="button" onclick="closeModal('rsvp-modal')" class="text-taupe hover:text-charcoal p-1" aria-label="닫기">✕</button>
+      </div>
+
+      <form id="rsvp-form" class="space-y-4 text-[13px]">
+        <div>
+          <label class="block text-[11px] text-taupe mb-1.5">구분</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="rsvp-side" value="신랑측" checked class="peer sr-only" />
+              <div class="py-2.5 text-center rounded-xl border border-hairline peer-checked:border-charcoal peer-checked:bg-charcoal peer-checked:text-ivory transition">신랑측</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="rsvp-side" value="신부측" class="peer sr-only" />
+              <div class="py-2.5 text-center rounded-xl border border-hairline peer-checked:border-charcoal peer-checked:bg-charcoal peer-checked:text-ivory transition">신부측</div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-taupe mb-1.5">성함</label>
+          <input type="text" id="rsvp-name" required placeholder="성함을 입력해 주세요" class="w-full px-3.5 py-2.5 rounded-xl bg-linen/50 border border-hairline focus:outline-none focus:border-taupe" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-taupe mb-1.5">동행 인원 (본인 포함)</label>
+            <select id="rsvp-count" class="w-full px-3 py-2.5 rounded-xl bg-linen/50 border border-hairline focus:outline-none">
+              <option value="1명">1명</option>
+              <option value="2명">2명</option>
+              <option value="3명">3명</option>
+              <option value="4명 이상">4명 이상</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-taupe mb-1.5">식사 여부</label>
+            <select id="rsvp-meal" class="w-full px-3 py-2.5 rounded-xl bg-linen/50 border border-hairline focus:outline-none">
+              <option value="식사 예정">식사 예정</option>
+              <option value="식사 안 함">식사 안 함</option>
+              <option value="미정">미정</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-charcoal text-ivory font-serifKr tracking-wider hover:bg-charcoal/90 transition mt-2">
+          전달하기
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-16 left-1/2 z-50 px-5 py-2.5 rounded-full bg-charcoal/90 text-ivory text-[12px] tracking-wide shadow-lg whitespace-nowrap">
+    알림 메시지
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. Scroll Progress Bar & IntersectionObserver Reveal
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = progress + '%';
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // 2. BGM Player ("sunlit-string-waltz.mp3" Only, Immediate Autoplay + First-Interaction Unlock)
+    const bgmAudio = document.getElementById('bgm');
+    const bgmBtn = document.getElementById('bgm-toggle');
+    const bgmBars = document.getElementById('bgm-bars');
+    const bgmIcon = document.getElementById('bgm-icon');
+
+    let userPausedManually = false;
+
+    function setBgmUI(playing) {
+      if (playing) {
+        bgmBars.classList.add('bgm-playing');
+        bgmIcon.textContent = '❚❚';
+      } else {
+        bgmBars.classList.remove('bgm-playing');
+        bgmIcon.textContent = '▶';
+      }
+    }
+
+    bgmAudio.addEventListener('play', () => setBgmUI(true));
+    bgmAudio.addEventListener('pause', () => setBgmUI(false));
+
+    function removeUnlockListeners() {
+      ['touchstart', 'pointerdown', 'click', 'keydown'].forEach((evt) => {
+        document.removeEventListener(evt, unlockAutoplay);
+      });
+    }
+
+    async function attemptAutoplay() {
+      if (userPausedManually || !bgmAudio.paused) return;
+      try {
+        await bgmAudio.play();
+        removeUnlockListeners();
+      } catch (err) {
+        // Browser blocked initial autoplay; wait for first user interaction
+      }
+    }
+
+    function unlockAutoplay(e) {
+      if (userPausedManually || (e && bgmBtn.contains(e.target))) return;
+      attemptAutoplay();
+    }
+
+    ['touchstart', 'pointerdown', 'click', 'keydown'].forEach((evt) => {
+      document.addEventListener(evt, unlockAutoplay, { passive: true });
+    });
+
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      attemptAutoplay();
+    } else {
+      window.addEventListener('DOMContentLoaded', attemptAutoplay);
+    }
+
+    bgmBtn.addEventListener('click', async () => {
+      if (bgmAudio.paused) {
+        userPausedManually = false;
+        removeUnlockListeners();
+        try {
+          await bgmAudio.play();
+          showToast('Sunlit String Waltz 재생 중');
+        } catch (err) {
+          showToast('sunlit-string-waltz.mp3 파일을 찾을 수 없습니다');
+        }
+      } else {
+        userPausedManually = true;
+        removeUnlockListeners();
+        bgmAudio.pause();
+        showToast('배경음악이 정지되었습니다');
+      }
+    });
+
+    // 3. Calendar Generator (January 2027: Jan 1 = Friday, Jan 30 = Saturday with Soft Pink Heart)
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      const startDay = 5;
+      const totalDays = 31;
+      const weddingDay = 30;
+
+      for (let i = 0; i < startDay; i++) {
+        grid.appendChild(document.createElement('div'));
+      }
+
+      for (let day = 1; day <= totalDays; day++) {
+        const cell = document.createElement('div');
+        const colIndex = (startDay + day - 1) % 7;
+        cell.className = 'flex items-center justify-center h-9';
+
+        if (day === weddingDay) {
+          cell.innerHTML = `
+            <span class="relative inline-flex items-center justify-center w-9 h-9" aria-label="예식일 1월 30일">
+              <svg class="absolute inset-0 w-full h-full text-[#F6C4CC] drop-shadow-[0_1px_3px_rgba(232,155,170,0.38)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span class="relative z-10 text-[12px] font-semibold text-[#6D3540] -mt-[2px]">${day}</span>
+            </span>
+          `;
+        } else {
+          const sunClass = colIndex === 0 ? 'text-[#B57B72]' : '';
+          cell.innerHTML = `<span class="${sunClass}">${day}</span>`;
+        }
+        grid.appendChild(cell);
+      }
+    }
+    renderCalendar();
+
+    // 4. Live D-Day Countdown (2027-01-30 12:40 KST)
+    const weddingDate = new Date('2027-01-30T12:40:00+09:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = weddingDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        document.getElementById('dday-text').textContent = '소중한 결혼식을 함께해 주셔서 감사합니다.';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      document.getElementById('dday-inline').textContent = days;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 5. Main, Ending & Map Photo Fallback Detection + Smart Local Preview Bar
+    const mainPhoto = document.getElementById('main-photo');
+    const mainPhotoFallback = document.getElementById('main-photo-fallback');
+    const endingPhoto = document.getElementById('ending-photo');
+    const endingPhotoFallback = document.getElementById('ending-photo-fallback');
+    const endingOverlay = document.getElementById('ending-overlay');
+    const venueMapImg = document.getElementById('venue-map-img');
+    const venueMapFallback = document.getElementById('venue-map-fallback');
+    const localPreviewBar = document.getElementById('local-preview-bar');
+
+    let isMapImgLoaded = false;
+
+    mainPhoto.addEventListener('error', () => {
+      mainPhoto.classList.add('hidden');
+      mainPhotoFallback.classList.remove('hidden');
+      localPreviewBar.classList.remove('hidden');
+    });
+    mainPhoto.addEventListener('load', () => {
+      mainPhoto.classList.remove('hidden');
+      mainPhotoFallback.classList.add('hidden');
+    });
+
+    endingPhoto.addEventListener('error', () => {
+      endingPhoto.classList.add('hidden');
+      endingOverlay.classList.add('hidden');
+      endingPhotoFallback.classList.remove('hidden');
+    });
+    endingPhoto.addEventListener('load', () => {
+      endingPhoto.classList.remove('hidden');
+      endingOverlay.classList.remove('hidden');
+      endingPhotoFallback.classList.add('hidden');
+    });
+
+    venueMapImg.addEventListener('error', () => {
+      isMapImgLoaded = false;
+      venueMapImg.classList.add('hidden');
+      venueMapFallback.classList.remove('hidden');
+    });
+    venueMapImg.addEventListener('load', () => {
+      isMapImgLoaded = true;
+      venueMapImg.classList.remove('hidden');
+      venueMapFallback.classList.add('hidden');
+    });
+
+    function openMapModal() {
+      const container = document.getElementById('map-modal-content');
+      container.innerHTML = '';
+      if (isMapImgLoaded) {
+        const img = document.createElement('img');
+        img.src = venueMapImg.src;
+        img.alt = 'KDW웨딩홀 약도 확대';
+        img.className = 'w-full h-auto object-contain';
+        container.appendChild(img);
+      } else {
+        const clone = venueMapFallback.cloneNode(true);
+        clone.classList.remove('hidden');
+        container.appendChild(clone);
+      }
+      openModal('map-modal');
+    }
+
+    function openTmap() {
+      const name = encodeURIComponent('KDW웨딩홀');
+      window.location.href = `tmap://search?name=${name}`;
+      setTimeout(() => {
+        showToast('티맵 앱이 설치되어 있지 않다면 네이버 지도/카카오맵을 이용해 주세요');
+      }, 1200);
+    }
+
+    // 6. Photo Gallery (4 Photos per Slide 2x2 Swipe Grid: 1.jpg ~ 34.jpg)
+    const PHOTOS_PER_SLIDE = 4;
+    const galleryActiveWrap = document.getElementById('gallery-active-wrap');
+    const gallerySlider = document.getElementById('gallery-slider');
+    const galleryDots = document.getElementById('gallery-dots');
+    const galleryCounter = document.getElementById('gallery-counter');
+    const galleryEmpty = document.getElementById('gallery-empty');
+
+    let galleryPhotos = [];
+    let currentPageIndex = 0;
+    let currentLightboxIndex = 0;
+    let lastNavStep = 1;
+    let repackTimer = null;
+
+    function getActiveGalleryPhotos() {
+      return galleryPhotos.filter((p) => !p.failed);
+    }
+
+    function initDefaultGallery() {
+      galleryPhotos = Array.from({ length: 34 }, (_, i) => ({
+        num: i + 1,
+        src: `./${i + 1}.jpg`,
+        failed: false,
+      }));
+      renderGallery();
+    }
+
+    function buildPaginationUI() {
+      const totalPages = gallerySlider.children.length;
+
+      if (totalPages === 0) {
+        galleryActiveWrap.classList.add('hidden');
+        galleryEmpty.classList.remove('hidden');
+        return;
+      }
+
+      galleryActiveWrap.classList.remove('hidden');
+      galleryEmpty.classList.add('hidden');
+
+      if (currentPageIndex >= totalPages) {
+        currentPageIndex = Math.max(0, totalPages - 1);
+      }
+
+      galleryCounter.textContent = `${currentPageIndex + 1} / ${totalPages}`;
+
+      // Render clickable page dots
+      if (galleryDots.children.length !== totalPages) {
+        galleryDots.innerHTML = '';
+        for (let i = 0; i < totalPages; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `${i + 1}페이지로 이동`);
+          dot.className = 'gallery-dot';
+          dot.onclick = () => goToPageIndex(i, 'smooth');
+          galleryDots.appendChild(dot);
+        }
+      }
+
+      Array.from(galleryDots.children).forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === currentPageIndex);
+      });
+    }
+
+    // Re-pack existing tile DOM nodes into clean 2x2 pages without re-fetching images
+    function repackGalleryPages() {
+      const tiles = Array.from(gallerySlider.querySelectorAll('.gallery-tile'));
+      gallerySlider.innerHTML = '';
+
+      if (tiles.length === 0) {
+        buildPaginationUI();
+        return;
+      }
+
+      for (let i = 0; i < tiles.length; i += PHOTOS_PER_SLIDE) {
+        const page = document.createElement('div');
+        page.className = 'gallery-page shrink-0 w-full snap-center px-5';
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-2 gap-2.5';
+
+        tiles.slice(i, i + PHOTOS_PER_SLIDE).forEach((tile) => grid.appendChild(tile));
+        page.appendChild(grid);
+        gallerySlider.appendChild(page);
+      }
+
+      const totalPages = gallerySlider.children.length;
+      if (currentPageIndex >= totalPages) {
+        currentPageIndex = Math.max(0, totalPages - 1);
+      }
+      buildPaginationUI();
+    }
+
+    function handlePhotoFailure(photoNum) {
+      const target = galleryPhotos.find((p) => p.num === photoNum);
+      if (target) target.failed = true;
+
+      const tileEl = gallerySlider.querySelector(`[data-tile-num="${photoNum}"]`);
+      if (tileEl) tileEl.remove();
+
+      clearTimeout(repackTimer);
+      repackTimer = setTimeout(() => {
+        repackGalleryPages();
+      }, 60);
+    }
+
+    function createGalleryTile(photo, idx) {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.dataset.tileNum = photo.num;
+      tile.className = 'gallery-tile relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-linen border border-hairline/70 shadow-sm focus:outline-none active:scale-[0.98] transition-transform animate-pulse';
+
+      const img = document.createElement('img');
+      img.src = photo.src;
+      img.alt = `웨딩 사진 ${photo.num}`;
+      img.loading = idx < PHOTOS_PER_SLIDE ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.className = 'w-full h-full object-cover object-center opacity-0 transition-opacity duration-500';
+
+      img.onload = () => {
+        tile.classList.remove('animate-pulse');
+        img.classList.remove('opacity-0');
+      };
+      img.onerror = () => handlePhotoFailure(photo.num);
+
+      tile.onclick = () => openLightboxByNum(photo.num);
+      tile.appendChild(img);
+      return tile;
+    }
+
+    function renderGallery() {
+      gallerySlider.innerHTML = '';
+      galleryDots.innerHTML = '';
+      currentPageIndex = 0;
+
+      const activePhotos = getActiveGalleryPhotos();
+      if (activePhotos.length === 0) {
+        buildPaginationUI();
+        return;
+      }
+
+      for (let i = 0; i < activePhotos.length; i += PHOTOS_PER_SLIDE) {
+        const page = document.createElement('div');
+        page.className = 'gallery-page shrink-0 w-full snap-center px-5';
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-2 gap-2.5';
+
+        const chunk = activePhotos.slice(i, i + PHOTOS_PER_SLIDE);
+        chunk.forEach((photo, offset) => {
+          grid.appendChild(createGalleryTile(photo, i + offset));
+        });
+
+        page.appendChild(grid);
+        gallerySlider.appendChild(page);
+      }
+
+      gallerySlider.scrollTo({ left: 0, behavior: 'auto' });
+      buildPaginationUI();
+    }
+
+    function goToPageIndex(targetIdx, behavior = 'smooth') {
+      const pages = Array.from(gallerySlider.children);
+      if (pages.length === 0) return;
+      const safeIdx = (targetIdx + pages.length) % pages.length;
+      const targetPage = pages[safeIdx];
+      gallerySlider.scrollTo({ left: targetPage.offsetLeft, behavior });
+      currentPageIndex = safeIdx;
+      buildPaginationUI();
+    }
+
+    function slideGallery(step) {
+      goToPageIndex(currentPageIndex + step, 'smooth');
+    }
+
+    let sliderScrollTimer = null;
+    gallerySlider.addEventListener('scroll', () => {
+      clearTimeout(sliderScrollTimer);
+      sliderScrollTimer = setTimeout(() => {
+        const pages = Array.from(gallerySlider.children);
+        if (pages.length === 0) return;
+
+        const pageWidth = gallerySlider.clientWidth || 1;
+        const estimatedIdx = Math.round(gallerySlider.scrollLeft / pageWidth);
+        const clampedIdx = Math.max(0, Math.min(pages.length - 1, estimatedIdx));
+
+        if (clampedIdx !== currentPageIndex) {
+          currentPageIndex = clampedIdx;
+          buildPaginationUI();
+        }
+      }, 70);
+    }, { passive: true });
+
+    initDefaultGallery();
+
+    // 7. Full-Screen Lightbox & Touch Swipe
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    lightboxImg.addEventListener('error', () => {
+      const activePhotos = getActiveGalleryPhotos();
+      const failedPhoto = activePhotos[currentLightboxIndex];
+      if (failedPhoto) {
+        handlePhotoFailure(failedPhoto.num);
+      }
+      const remaining = getActiveGalleryPhotos();
+      if (remaining.length === 0) {
+        closeModal('lightbox-modal');
+        return;
+      }
+      currentLightboxIndex = (currentLightboxIndex + (lastNavStep < 0 ? -1 : 0) + remaining.length) % remaining.length;
+      updateLightboxView();
+    });
+
+    function openLightboxByNum(photoNum) {
+      const activePhotos = getActiveGalleryPhotos();
+      if (activePhotos.length === 0) return;
+      const idx = activePhotos.findIndex((p) => p.num === photoNum);
+      currentLightboxIndex = idx >= 0 ? idx : 0;
+      lastNavStep = 1;
+      updateLightboxView();
+      openModal('lightbox-modal');
+    }
+
+    function updateLightboxView() {
+      const activePhotos = getActiveGalleryPhotos();
+      if (activePhotos.length === 0) return;
+      if (currentLightboxIndex >= activePhotos.length) currentLightboxIndex = 0;
+
+      const photo = activePhotos[currentLightboxIndex];
+      lightboxImg.src = photo.src;
+      document.getElementById('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${activePhotos.length}`;
+
+      // Keep main 2x2 gallery page synced with current lightbox photo
+      const targetPage = Math.floor(currentLightboxIndex / PHOTOS_PER_SLIDE);
+      if (targetPage !== currentPageIndex) {
+        goToPageIndex(targetPage, 'auto');
+      }
+
+      if (activePhotos.length > 1) {
+        const nextIdx = (currentLightboxIndex + 1) % activePhotos.length;
+        const prevIdx = (currentLightboxIndex - 1 + activePhotos.length) % activePhotos.length;
+        new Image().src = activePhotos[nextIdx].src;
+        new Image().src = activePhotos[prevIdx].src;
+      }
+    }
+
+    function navigateLightbox(step) {
+      const activePhotos = getActiveGalleryPhotos();
+      if (activePhotos.length === 0) return;
+      lastNavStep = step;
+      currentLightboxIndex = (currentLightboxIndex + step + activePhotos.length) % activePhotos.length;
+      updateLightboxView();
+    }
+
+    let touchStartX = 0;
+    const touchArea = document.getElementById('lightbox-touch-area');
+    touchArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    touchArea.addEventListener('touchend', (e) => {
+      const diffX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diffX) > 40) {
+        navigateLightbox(diffX < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    // 8. Local Preview File Loader (메인사진 01.jpg, 1~34.jpg, 약도.png, 엔딩사진.jpg, BGM)
+    document.getElementById('local-file-input').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      const localGallery = [];
+      let loadedCount = 0;
+
+      files.forEach((file) => {
+        const name = file.name.trim();
+        const lower = name.toLowerCase();
+        const url = URL.createObjectURL(file);
+
+        if (file.type.startsWith('audio/') || lower.endsWith('.mp3') || lower.endsWith('.m4a')) {
+          bgmAudio.src = url;
+          userPausedManually = false;
+          bgmAudio.play().catch(() => {});
+          loadedCount++;
+        } else if (lower.includes('메인') || lower.includes('main')) {
+          mainPhoto.src = url;
+          loadedCount++;
+        } else if (lower.includes('엔딩') || lower.includes('ending')) {
+          endingPhoto.src = url;
+          loadedCount++;
+        } else if (lower.includes('약도') || lower.includes('map')) {
+          venueMapImg.src = url;
+          loadedCount++;
+        } else {
+          const match = name.match(/^(\d+)\./);
+          if (match) {
+            localGallery.push({ num: parseInt(match[1], 10), src: url, failed: false });
+            loadedCount++;
+          }
+        }
+      });
+
+      if (localGallery.length > 0) {
+        galleryPhotos = localGallery.sort((a, b) => a.num - b.num);
+        renderGallery();
+      }
+
+      showToast(`${loadedCount}개의 로컬 파일이 미리보기에 반영되었습니다`);
+    });
+
+    // 9. Accordion, Modals, Copy, Guestbook, RSVP & Toast
+    function toggleAccordion(btn) {
+      btn.closest('.accordion-item').classList.toggle('open');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function backdropClose(event, id) {
+      if (event.target.id === id) closeModal(id);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, successMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage || '복사되었습니다');
+      } catch (err) {
+        showToast('복사에 실패했습니다');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyShareLink() {
+      copyText(window.location.href, '청첩장 링크가 복사되었습니다');
+    }
+
+    // Guestbook (Saved in localStorage for preview persistence)
+    const GB_KEY = 'wedding_gb_chungho_hyeonji';
+    const defaultMessages = [
+      { name: '김민수', message: '충호야 현지야 결혼 진심으로 축하해! 행복한 가정 이루길 바라 :)', date: '2026.12.13' },
+    ];
+
+    function loadGuestbook() {
+      let list = defaultMessages;
+      try {
+        const saved = localStorage.getItem(GB_KEY);
+        if (saved) list = JSON.parse(saved);
+      } catch (e) {}
+
+      const container = document.getElementById('guestbook-list');
+      container.innerHTML = '';
+      list.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-linen/50 border border-hairline/70 text-left';
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-serifKr text-[13px] font-medium text-charcoal"></span>
+            <span class="text-[11px] text-taupe"></span>
+          </div>
+          <p class="text-[13px] text-charcoal/85 leading-relaxed whitespace-pre-line"></p>
+        `;
+        card.querySelector('span:first-child').textContent = item.name;
+        card.querySelector('span:last-child').textContent = item.date;
+        card.querySelector('p').textContent = item.message;
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('guestbook-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('gb-name');
+      const msgInput = document.getElementById('gb-message');
+      const name = nameInput.value.trim();
+      const message = msgInput.value.trim();
+      if (!name || !message) return;
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+
+      let list = defaultMessages;
+      try {
+        const saved = localStorage.getItem(GB_KEY);
+        if (saved) list = JSON.parse(saved);
+      } catch (err) {}
+
+      list = [{ name, message, date: dateStr }, ...list];
+      try {
+        localStorage.setItem(GB_KEY, JSON.stringify(list));
+      } catch (err) {}
+
+      nameInput.value = '';
+      msgInput.value = '';
+      loadGuestbook();
+      showToast('소중한 축하 메시지가 등록되었습니다');
+    });
+
+    loadGuestbook();
+
+    // RSVP Form
+    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvp-name').value.trim();
+      if (!name) return;
+      closeModal('rsvp-modal');
+      e.target.reset();
+      showToast(`${name}님의 참석 의사가 전달되었습니다`);
+    });
+  </script>
+</body>
+</html>
